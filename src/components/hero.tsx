@@ -4,8 +4,8 @@ import Image from "next/image";
 const Hero = () => {
   return (
     <section className="relative min-h-screen bg-[#f3ede8] overflow-hidden">
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full border border-orange-300/40" />
-      <div className="pointer-events-none absolute -bottom-10 left-10 w-[220px] h-[220px] rounded-full border border-orange-300/30" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-420px h-420px rounded-full border border-orange-300/40" />
+      <div className="pointer-events-none absolute -bottom-10 left-10 w-220px h-220px rounded-full border border-orange-300/30" />
 
       <div className="mx-auto max-w-7xl px-6 pt-16 grid lg:grid-cols-2 gap-12 items-center">
         <div>
@@ -67,23 +67,23 @@ const Hero = () => {
               <img
                 src="/react-original.svg"
                 alt="REACT ICON"
-                className="w-[26PX] h-[26px] grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105"
+                className="w-[26PX] h-26px grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105"
               />
 
               <img
                 src="/javascript-original.svg"
                 alt="Js ICON"
-                className="w-[26PX] h-[26px] grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105 "
+                className="w-[26PX] h-26px grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105 "
               />
               <img
                 src="/typescript-original.svg"
                 alt="Ts ICON"
-                className="w-[26PX] h-[26px] grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105 "
+                className="w-[26PX] h-26px grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105 "
               />
               <img
                 src="/nodejs-original.svg"
                 alt="Nodjs ICON"
-                className="w-[26PX] h-[26px] grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105"
+                className="w-[26PX] h-26px grayscale transition-all duration-300  hover:grayscale-0 hover:scale-105"
               />
             </div>
           </div>
@@ -98,6 +98,7 @@ const Hero = () => {
               width={300}
               height={300}
               className="aspect-3/4"
+              loading="eager"
             />
           </div>
           <div className="absolute -left-6 top-7 border rounded-2xl w-12 h-12 grid place-items-center bg-amber-50 shadow-lg animate-float ">

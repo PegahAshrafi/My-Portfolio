@@ -1,14 +1,21 @@
 import { ThemeProvider } from "next-themes";
 import type { Metadata } from "next";
-import { Tajawal } from "next/font/google";
+import { Tajawal, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/provider/LanguageProvider";
 
-
+// (body / sans)
 const tajawal = Tajawal({
-  subsets: ["arabic", "latin"], // پشتیبانی از زبان فارسی/عربی و انگلیسی
-  weight: ["300", "400", "500", "700"], // وزن‌های مورد نیاز
-  variable: "--font-tajawal", // متغیر CSS برای استفاده در Tailwind
+  subsets: ["arabic", "latin"], 
+  weight: ["300", "400", "500", "700"], 
+  variable: "--font-tajawal", 
+  display: "swap",
+});
+
+const space_Grote = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400","500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -23,10 +30,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="ltr" suppressHydrationWarning>
-      <body className={`${tajawal.variable} font-sans antialiased`}>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <body
+        className={`${tajawal.variable} ${space_Grote.variable} font-sans antialiased`}
+      >
         <LanguageProvider>
-          <ThemeProvider attribute="data-theme" enableSystem={false} >{children}</ThemeProvider>
+          <ThemeProvider attribute="data-theme" enableSystem={false}>
+            {children}
+          </ThemeProvider>
         </LanguageProvider>
       </body>
     </html>

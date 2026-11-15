@@ -13,7 +13,11 @@ const navItems: Nav[] = [
   { name: "work", key: "nav.work", href: "#Work" },
   { name: "services", key: "nav.services", href: "#Services" },
   { name: "about", key: "nav.about", href: "#About" },
-  { name: "blog", key: "nav.blog", href: "#Blog" },
+  {
+    name: "Certifications",
+    key: "nav.Certifications",
+    href: "#Certifications",
+  },
   { name: "contact", key: "nav.contact", href: "#Contact" },
 ];
 const Navbar = () => {
