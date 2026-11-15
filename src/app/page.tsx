@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Work from "@/components/Work";
 import Skills from "@/components/Skills";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
 export default function Home() {
   return (
     <div>
@@ -13,9 +14,10 @@ export default function Home() {
         <Hero />
         <Work />
         <About />
-        <Skills/>
+        <Skills />
         <Blog />
-        <Contact/>
+        <Contact />
+        <ScrollToTopButton/>
       </main>
     </div>
   );

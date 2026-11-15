@@ -6,9 +6,7 @@ const Contact = () => {
   const myEmail = "pegahashrafi081@gmail.com";
   const whatsappNumber = "989197178203";
   const bookingLink = "https://calendly.com/your-username";
-  const scrollToTop= ()=> {
-    window.scrollTo({top:0, behavior:'smooth'});
-  };
+ 
   const channels = [
     {
       id: "01",
@@ -138,15 +136,7 @@ const Contact = () => {
         </div>
 
         {/* Scroll to Top Button */}
-        <div className="mt-12 flex justify-start">
-          <button
-            onClick={scrollToTop}
-            aria-label="Scroll to top"
-            className="w-12 h-12 rounded-full bg-white border border-neutral-200 shadow-sm flex items-center justify-center text-neutral-700 hover:text-neutral-950 hover:shadow-md transition-all"
-          >
-            <ArrowUp className="w-5 h-5" />
-          </button>
-        </div>
+       
       </div>
     </section>
   );
