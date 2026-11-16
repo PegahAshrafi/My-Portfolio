@@ -54,10 +54,14 @@ const Work = () => {
     <div id="Work">
       <div className="p-8 ">
         <div className="flex items-center gap-3 pb-3 ">
-          <span className="h-px w-10 bg-orange-600 "></span>
-          <span className="">Selected work</span>
+          <div className="mb-6 flex items-center gap-3 ">
+            <span className="h-px w-8 sm:w-12 bg-orange-600" />
+            <span className="font-serif text-sm uppercase tracking-wider text-orange-600 sm:text-base">
+              pROJECTS
+            </span>
+          </div>
         </div>
-        <h1 className="pb-3">
+        <h1 className="pb-3 font-serif">
           A selection of my software work that I am proud of
         </h1>
         <div className="flex justify-between items-center">

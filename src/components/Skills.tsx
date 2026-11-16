@@ -37,14 +37,14 @@ const SkillData: SkillCategory[] = [
     count: "09",
     skills: [
       { name: "React", icon: "/react-original.svg" },
-      { name: "Next.js", icon: "/next.svg" },
-      { name: "CSS", icon: "/next.svg" },
-      { name: "Zustand", icon: "/icons/zustand.png" },
-      { name: "TypeScript", icon: "/icons/figma.png" },
-      { name: "JavaScript", icon: "/icons/figma.png" },
-      { name: "HTML", icon: "/html5-original" },
-      { name: "React Hook Form", icon: "/icons/figma.png" },
-      { name: "Tailwind CSS", icon: "/icons/figma.png" },
+      { name: "Next.js", icon: "/next.js" },
+      { name: "CSS", icon: "/css3-original.svg" },
+      { name: "Zustand", icon: "/zustand.webp" },
+      { name: "TypeScript", icon: "/typescript-original.svg" },
+      { name: "JavaScript", icon: "/javascript-original.svg" },
+      { name: "HTML", icon: "/html5-original.svg" },
+      { name: "React Hook Form", icon: "/reacthookform.svg" },
+      { name: "Tailwind CSS", icon: "/tailwind.webp" },
     ],
   },
   {
@@ -52,11 +52,11 @@ const SkillData: SkillCategory[] = [
     icon: <Paintbrush />,
     count: "06",
     skills: [
-      { name: "Figma", icon: "/icons/node.png" },
-      { name: "Responsive Design", icon: "/icons/express.png" },
-      { name: "Accessibility", icon: "/icons/mongodb.png" },
+      { name: "Figma", icon: "/figma-original.svg" },
+      { name: "Responsive Design", icon: "/" },
+      { name: "Accessibility", icon: "/accessibility-icon.svg" },
       { name: "Material UI", icon: "/icons/typescript.png" },
-      { name: "shadcn/ui", icon: "/icons/figma.png" },
+      { name: "shadcn/ui", icon: "/shadcnui.svg" },
       { name: "Farmer Motion", icon: "/icons/figma.png" },
     ],
   },
@@ -81,49 +81,73 @@ const SkillData: SkillCategory[] = [
     ),
     count: "05",
     skills: [
-      { name: "Git", icon: "/icons/node.png" },
-      { name: "GitHub", icon: "/icons/express.png" },
-      { name: "Visual Studio Code", icon: "/icons/mongodb.png" },
+      { name: "Git", icon: "/git-original.svg" },
+      { name: "GitHub", icon: "/github-svgrepo-com.svg" },
+      { name: "Visual Studio Code", icon: "/vscode-original.svg" },
       { name: "Vite", icon: "/icons/typescript.png" },
-      { name: "npm", icon: "/icons/typescript.png" },
+      { name: "npm", icon: "/npm_icon_130871.svg" },
     ],
   },
 ];
 
 const Skills = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-gray-50 rounded-2xl">
-      {SkillData.map((value: SkillCategory, index) => (
-        <div
-          key={index}
-          className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm"
-        >
-          <div className="flex justify-between items-center mb-6">
-            <div className="p-2 bg-orange-50 text-orange-600 rounded-lg">{value.icon}</div>
-            <h3 className="font-bold text-gray-800 text-lg">{value.title}</h3>
-            <span className="text-gray-400 font-mono">{value.count}</span>
-          </div>
-          <hr className="mb-6 border-gray-100" />
-          <div className="grid grid-cols-2 gap-y-4">
-            {value.skills.map((value: SkillItem, indexskill: number) => (
-              <div className="flex items-center justify-center gap-3" key={indexskill}>
-                <span className="w-6 h-6 flex items-center justify-center">
-                  {value.name}
-                </span>
-                <Image
-                  className="text-xs"
-                  src={value.icon}
-                  alt={value.name}
-                  width={20}
-                  height={20}
-                />
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="h-px w-8 sm:w-12 bg-orange-600" />
+        <span className="font-serif text-sm uppercase tracking-wider text-orange-600 sm:text-base">
+          Skills
+        </span>
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SkillData.map((category) => (
+          <section
+            key={category.title}
+            className="min-w-0 rounded-xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+                {category.icon}
               </div>
-            ))}
-          </div>
-        </div>
-      ))}
+
+              <h3 className="min-w-0 flex-1 truncate font-bold text-gray-800">
+                {category.title}
+              </h3>
+
+              <span className="shrink-0 font-mono text-sm text-gray-400">
+                {category.count}
+              </span>
+            </div>
+
+            <hr className="mb-4 border-gray-100" />
+
+            <div className="grid grid-cols-1  gap-x-4 gap-y-3 sm:grid-cols-2">
+              {category.skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="flex min-w-0 items-center gap-2.5 "
+                >
+                  <div className="flex p-2 shrink-0 items-center justify-center rounded-md border border-gray-100 transition-colors duration-200 hover:border-orange-500">
+                    <Image
+                      src={skill.icon}
+                      alt={skill.name}
+                      aria-hidden="true"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 shrink-0 object-contain"
+                    />
+
+                    <span className="truncate text-sm text-gray-700">
+                      {skill.name}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
     </div>
   );
 };
-
 export default Skills;

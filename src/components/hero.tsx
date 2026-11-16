@@ -51,7 +51,7 @@ const Hero = () => {
               View Projects <ArrowUpRight className="size-4" />
             </a>
             <a
-              href="/cv.pdf"
+              href="/resume.pdf"
               className="flex items-center gap-2 rounded-full bg-neutral-200/70 px-6 py-3 font-semibold hover:bg-neutral-300/70 transition"
             >
               Download CV <Download className="size-4" />
