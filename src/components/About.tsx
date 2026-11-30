@@ -24,9 +24,9 @@ const About = () => {
       id="About"
       className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16"
     >
-      {/* برچسب بالای بخش */}
+    
       <div className="mb-6 flex items-center gap-3">
-        <span className="h-px w-8 sm:w-12 bg-orange-600" />
+        {/* <span className="h-px w-8 sm:w-12 bg-orange-600" />
         <span className="font-serif text-sm uppercase tracking-wider text-orange-600 sm:text-base">
           About
         </span>
@@ -50,7 +50,7 @@ const About = () => {
               millisecond counts.
             </p>
           </div>
-        </div>
+        </div> */}
         {/* ...................... */}
         <div>
           <span className="font-serif text-4xl font-bold leading-tight text-orange-600 sm:text-5xl lg:text-6xl">GitHub</span>
@@ -58,7 +58,7 @@ const About = () => {
           <div className="min-w-650px sm:min-w-full">
             {mounted ? (
               <GitHubCalendarDynamic
-                username="pegahashrafi081-cyber"
+                username="pegahashrafi"
                 blockSize={12}
                 blockMargin={4}
                 fontSize={13}

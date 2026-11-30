@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useState } from "react";
 type Project = {
   image: string;
   year: string;
@@ -16,17 +17,19 @@ const ProjectCard = ({
   description,
   liveUrl,
   githubUrl,
+  tags,
 }: Project) => {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <article className="group relative h-[430px] w-full overflow-hidden rounded-[28px] border border-[#e6c9a8] bg-[#f28c28] p-2">
       <div className="relative h-full overflow-hidden rounded-[20px] bg-[#f28c28]">
         {/* تصویر پروژه؛ در حالت عادی پایین کارت است و با هاور بالا می‌آید */}
         <img
-          className="absolute inset-0 h-full w-full translate-y-full object-cover transition-transform duration-700 ease-out group-hover:translate-y-0"
+          className="absolute inset-0 h-full w-full translate-y-[30%] object-cover transition-transform duration-700 ease-out group-hover:translate-y-0"
           src={image}
           alt={title}
         />
-        <div className="absolute top-4 right-4 z-20 flex items-center gap-2 opacity-0 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0 -translate-y-2">
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-2 opacity-50 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0 -translate-y-2">
           {liveUrl && (
             <a
               href={liveUrl}
@@ -67,13 +70,22 @@ const ProjectCard = ({
           )}
         </div>
         {/* پنل اطلاعات */}
-        <div className="absolute inset-x-0 bottom-0 top-[15%] z-10 rounded-tl-[28px] rounded-tr-[20px] bg-[#f4eadb] p-5 transition-transform duration-700 ease-out group-hover:translate-y-[65%]">
+        <div
+          style={{
+            clipPath: isOpen
+              ? "none"
+              : "polygon(0% 0%, 54% 0%, 65% 22%, 100% 22%, 100% 100%, 0% 100%)",
+          }}
+          className={`absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between rounded-[28px] bg-[#f5ede2] p-6 shadow-[0_-6px_20px_rgba(0,0,0,0.04)] transition-all duration-300 ${
+            isOpen ? "top-0 h-full overflow-y-auto" : "height:190px"
+          }`}
+        >
           <div className="flex h-full flex-col">
             <div className="flex justify-end">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
-                height="20"
+                height="30"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -87,16 +99,29 @@ const ProjectCard = ({
               </svg>
             </div>
 
-            <div className="mt-auto">
-              <div className="mb-3 flex items-center justify-between text-xs text-slate-600">
+            <div className="h-35 ">
+              <div className=" translate-top-3 flex items-center justify-between text-xs text-slate-600">
                 <span>{year}</span>
               </div>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-900">
+                  {title}
+                </h3>
 
-              <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-
-              <p className="mt-2 line-clamp-2 text-sm leading-5 text-slate-500">
-                {description}
-              </p>
+                <p className="line-clamp-2 text-sm leading-5 text-slate-500">
+                  {description}
+                </p>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-1">
+                {tags?.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-block rounded-md border border-stone-400/60 bg-transparent px-1.5 py-1 text-xs font-medium text-stone-700"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -10,8 +10,13 @@ interface Nav {
   key: string;
 }
 const navItems: Nav[] = [
-  { name: "work", key: "nav.work", href: "#Work" },
-  { name: "services", key: "nav.services", href: "#Services" },
+  // { name: "Home", key: "nav.Home", href: "#HERO" },
+  { name: "Projects", key: "nav.Projects", href: "#project" },
+  {
+    name: "Work Experience",
+    key: "nav.Work Experience",
+    href: "#Work Experience",
+  },
   { name: "about", key: "nav.about", href: "#About" },
   {
     name: "Certifications",
@@ -19,12 +24,13 @@ const navItems: Nav[] = [
     href: "#Certifications",
   },
   { name: "contact", key: "nav.contact", href: "#Contact" },
+  { name: "skills", key: "nav.skill", href: "#skill" },
 ];
 const Navbar = () => {
   const { t, setLanguage, language } = useLanguage();
   const [activeItem, setActiveItem] = useState("work");
   const [isDarkMode, setIsDarkMode] = useState(false);
-   
+
   return (
     <header className="fixed mt-6 z-50 flex w-full justify-center px-4    ">
       <nav className="flex items-center justify-between gap-6 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10 ">

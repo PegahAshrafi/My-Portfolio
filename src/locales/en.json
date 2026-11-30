@@ -1,13 +1,16 @@
 {
   "nav": {
     "work": "Work",
-    "services": "Services",
+    "Work Experience": "Work Experience",
     "about": "About",
     "Certifications": "Certifications",
     "contact": "Contact",
     "resume": "Download Resume",
     "language": "English",
-    "name": "Pegah Ashrafi"
+    "name": "Pegah Ashrafi",
+    "Home": "Home",
+    "Projects": "Projects",
+    "skill":"skill"
   },
   "hero": {
     "hello": "Hello, I'm",

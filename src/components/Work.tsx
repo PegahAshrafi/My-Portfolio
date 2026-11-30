@@ -10,8 +10,8 @@ const projects = [
     year: "2026",
     title: "Instant Mart",
     description:
-      "An AI-powered Discord bot that transforms PDFs into smart exams instantly.",
-    tags: ["Discord.js", "Groq AI", "OCR"],
+      "An AI-powered Discord bot that.",
+    tags: ["React", "TypeScript", "vite", "Tailwind CSS", "React Router"],
     liveUrl: "https://example.com",
     githubUrl: "https://github.com/PegahAshrafi/Instatnt-Mart",
   },
@@ -23,18 +23,18 @@ const projects = [
     title: "Study Timer Bot",
     description:
       "A gamified productivity bot serving 12,000+ users with virtual pet mechanics.",
-    tags: ["Discord.js", "Gamification", "Productivity"],
+    tags: ["Next.js", "TypeScript", "Axios", "Tailwind CSS", "React Hook Form", "TanStack Query"],
     liveUrl: "https://example.com",
     githubUrl: "https://github.com/PegahAshrafi/Instatnt-Mart",
   },
   {
     id: "project-3",
     image: "/projectcard.webp",
-    category: "Web Development",
+    category: "Quick Resume",
     year: "2025",
     title: "Project Three",
     description: "A short description for the third project.",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     liveUrl: "https://example.com",
     githubUrl: "https://github.com/PegahAshrafi/Instatnt-Mart",
   },
@@ -69,7 +69,7 @@ const Work = () => {
 
   return (
     <section
-      id=""
+      id="project"
       className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16"
     >
       <div className="mb-6 flex items-center gap-3">

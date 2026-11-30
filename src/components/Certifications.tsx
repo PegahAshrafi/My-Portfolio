@@ -11,8 +11,8 @@ interface Certificate {
 const CertificateItem: Certificate[] = [
   {
     id: 1,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
+    Image: "/certificate1.jpg",
+    title: "Bamdad Academy",
     year: "2026",
     academy: "LINKEDIN LEARNING",
     credentialUrl: "https://www.linkedin.com/learning/...",
@@ -41,54 +41,7 @@ const CertificateItem: Certificate[] = [
     academy: "LINKEDIN LEARNING",
     credentialUrl: "https://www.linkedin.com/learning/...",
   },
-  {
-    id: 5,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 6,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 7,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 8,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 9,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 10,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
+ 
 ];
 const Certifications = () => {
   return (

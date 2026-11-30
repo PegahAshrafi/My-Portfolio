@@ -6,8 +6,8 @@ import CallModalForm from "@/common/CallModalForm";
 const Hero = () => {
   const [formIsOpen, setFormIsOpen] = useState(false);
   return (
-    <section className="relative min-h-screen bg-[#f3ede8] overflow-hidden">
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-420px h-420px rounded-full border border-orange-300/40" />
+    <section className="relative min-h-screen bg-[#f3ede8] overflow-hidden" id="Hero">
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-4px h-420px rounded-full border border-orange-300/40" />
       <div className="pointer-events-none absolute -bottom-10 left-10 w-220px h-220px rounded-full border border-orange-300/30" />
 
       <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-20 lg:grid-cols-2 lg:pt-28">
@@ -23,21 +23,23 @@ const Hero = () => {
               Available for work
             </span>
           </div>
-          <h1 className="mt-6 text-6xl md:text-7xl font-bold leading-[1.05] tracking-tight">
-            <p className="text-neutral-900">I build systems</p>
-            <p className="text-orange-600">people remember.</p>
+
+          <h1 className="mt-6  leading-[1.05] tracking-tight">
+            <span className="block text-neutral-900 font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
+              Pegah
+            </span>
+            <span className="ml-5 block text-orange-600 font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
+              Ashrafi
+            </span>
           </h1>
 
-          <p className="mt-10 font-semibold text-neutral-900">
-            Web · Mobile · AI · Product thinking
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#5c4a3a] md:text-lg font-serif">
+            Front-End Developer crafting scalable, responsive, and engaging web
+            applications with React, Next.js, and TypeScript. Bridging
+            engineering precision with seamless digital experiences.
           </p>
-          <p className="mt-3 max-w-md text-neutral-600 leading-relaxed">
-            Turning ideas into useful products with clean code, great design,
-            and
-          </p>
-          <p>a focus on real impact.</p>
 
-          <div className="mt-8 flex items-center gap-2 sm:gap-3">
+          <div className="mt-20 flex items-center gap-2 sm:gap-3 ">
             <button
               type="button"
               onClick={() => setFormIsOpen(true)}
@@ -56,7 +58,7 @@ const Hero = () => {
             {/* دکمه دوم: View Projects */}
             <a
               href="#projects"
-              className="flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-neutral-200/90 px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-neutral-800 shadow-md shadow-neutral-400/20 border-b-2 border-neutral-300 hover:bg-neutral-100 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap"
+              className="flex min-width: 140px flex-1 items-center justify-center gap-2 rounded-full bg-[#eadbca] px-4 py-3 text-sm font-semibold text-[#3b2a1a] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e1c9b1] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>Projects</span>
               <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
@@ -67,14 +69,14 @@ const Hero = () => {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-neutral-200/90 px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-neutral-800 shadow-md shadow-neutral-400/20 border-b-2 border-neutral-300 hover:bg-neutral-100 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap"
+              className="flex min-width: 140px flex-1 items-center justify-center gap-2 rounded-full bg-[#eadbca] px-4 py-3 text-sm font-semibold text-[#3b2a1a] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e1c9b1] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>CV</span>
               <Download className="size-3.5 sm:size-4 shrink-0" />
             </a>
           </div>
 
-          <div className="mt-10 flex items-center gap-4 text-neutral-400">
+          <div className="mt-8 flex flex-wrap items-center gap-4 text-neutral-400">
             <span className="font-mono text-[10px] tracking-[0.25em] uppercase">
               Trusted by
             </span>
@@ -83,38 +85,37 @@ const Hero = () => {
               <img
                 src="/react-original.svg"
                 alt="REACT ICON"
-                className="w-[26PX] h-26px grayscale transition-all duration-100  hover:grayscale-0 hover:scale-130"
+                className="h-[26px] w-[26px] grayscale transition-all duration-200 hover:scale-125 hover:grayscale-0"
               />
 
               <img
                 src="/javascript-original.svg"
                 alt="Js ICON"
-                className="w-[26PX] h-26px grayscale transition-all duration-100  hover:grayscale-0 hover:scale-130 "
+                className="h-[26px] w-[26px] grayscale transition-all duration-200 hover:scale-125 hover:grayscale-0"
               />
               <img
                 src="/typescript-original.svg"
                 alt="Ts ICON"
-                className="w-[26PX] h-26px grayscale transition-all duration-100  hover:grayscale-0 hover:scale-130 "
+                className="h-[26px] w-[26px] grayscale transition-all duration-200 hover:scale-125 hover:grayscale-0"
               />
               <img
                 src="/nodejs-original.svg"
                 alt="Nodjs ICON"
-                className="w-[26PX] h-26px grayscale transition-all duration-100  hover:grayscale-0 hover:scale-130"
+                className="h-[26px] w-[26px] grayscale transition-all duration-200 hover:scale-125 hover:grayscale-0"
               />
             </div>
           </div>
         </div>
         {/* ---right  section--- */}
-        <div className="relative justify-self-center lg:justify-self-end">
-          <div className="relative  rounded-3xl overflow-hidden shadow-xl bg-neutral-800">
-            {/* <img src="f2YU5Sp.jpg" alt="" className="object-cover" /> */}
+        <div className="relative w-[min(300px,75vw)] justify-self-center lg:justify-self-end">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-neutral-800 shadow-xl">
             <Image
               src={"/f2YU5Sp.jpg"}
               alt="portrait"
-              width={300}
-              height={300}
-              className="aspect-3/4"
-              loading="eager"
+              fill
+              priority
+              sizes="(max-width: 1024px) 75vw, 300px"
+              className="object-cover"
             />
           </div>
           <div className="absolute -left-6 top-7 border rounded-2xl w-12 h-12 grid place-items-center bg-amber-50 shadow-lg animate-float ">
