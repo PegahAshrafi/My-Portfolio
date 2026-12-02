@@ -1,45 +1,52 @@
 "use client";
-
-import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { Menu, Moon, Sun } from "lucide-react";
+import { useState,useEffect } from "react";
 import { useLanguage } from "@/provider/LanguageProvider";
+import { useTheme } from "next-themes";
 
 interface Nav {
   name: string;
   href: string;
   key: string;
 }
+
 const navItems: Nav[] = [
-  // { name: "Home", key: "nav.Home", href: "#HERO" },
+  { name: "Home", key: "nav.Home", href: "#HERO" },
+  { name: "about", key: "nav.about", href: "#About" },
   { name: "Projects", key: "nav.Projects", href: "#project" },
   {
     name: "Work Experience",
     key: "nav.Work Experience",
     href: "#Work Experience",
   },
-  { name: "about", key: "nav.about", href: "#About" },
+  { name: "skills", key: "nav.skill", href: "#skill" },
   {
     name: "Certifications",
     key: "nav.Certifications",
     href: "#Certifications",
   },
   { name: "contact", key: "nav.contact", href: "#Contact" },
-  { name: "skills", key: "nav.skill", href: "#skill" },
 ];
 const Navbar = () => {
   const { t, setLanguage, language } = useLanguage();
   const [activeItem, setActiveItem] = useState("work");
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+   const { theme, setTheme, resolvedTheme } = useTheme();
+   const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+      setMounted(true);
+    }, []);
 
+    const isDark = resolvedTheme === "dark";
   return (
-    <header className="fixed mt-6 z-50 flex w-full justify-center px-4    ">
-      <nav className="flex items-center justify-between gap-6 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10 ">
+    <header className="fixed top-0 flex left-0 z-50 w-full flex-col items-center px-4 pt-6">
+      <nav className="flex items-center justify-between gap-6 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10 dark:border-neutral-800 dark:bg-neutral-900/80 ">
         {/* Profile / Brand Info */}
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-sm font-semibold text-neutral-800 shadow-inner ">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-sm font-semibold text-neutral-800 shadow-inner dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
             P
           </span>
-          <div className="hidden flex-col sm:flex">
+          <div className="hidden flex-col sm:flex ">
             <span className="text-xs font-bold tracking-tight text-neutral-900">
               {t("nav.name")}
             </span>
@@ -49,7 +56,7 @@ const Navbar = () => {
           </div>
         </div>
         {/* NavItems */}
-        <div className="flex items-center gap-1 sm:gap-2 ">
+        <div className="hidden items-center gap-2 md:flex lg:gap-3">
           {navItems.map((item) => {
             const isActive = activeItem === item.name;
             return (
@@ -57,7 +64,7 @@ const Navbar = () => {
                 href={item.href}
                 key={item.name}
                 onClick={() => setActiveItem(item.name)}
-                className={`relative inline-flex group text-xs font-medium transition-colors py-2 duration-200 sm:text-sm ${
+                className={`relative inline-flex group text-xs font-medium transition-colors py-2 duration-200 rounded-full border border-neutral-200 bg-neutral-50 p-2 text-neutral-800 shadow-inner sm:text-sm whitespace-nowrap ${
                   isActive
                     ? "text-neutral-900 font-semibold"
                     : "text-neutral-500 hover:text-neutral-900   "
@@ -78,11 +85,19 @@ const Navbar = () => {
         {/* theme & lang */}
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setIsDarkMode(!isDarkMode)}
+            onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label="Toggle Theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50/50 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50/50 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-300 dark:hover:bg-neutral-700"
           >
-            {isDarkMode ? <Sun size={15} /> : <Moon size={15} />}
+            {mounted ? (
+              isDark ? (
+                <Sun size={15} />
+              ) : (
+                <Moon size={15} />
+              )
+            ) : (
+              <span className="h-4 w-4" />
+            )}
           </button>
           {/* lang */}
           <select
@@ -117,8 +132,25 @@ const Navbar = () => {
               <path d="M9 18c-4.51 2-5-2-7-2"></path>
             </svg>
           </a>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50/50 text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 md:hidden"
+          >
+            <Menu size={20} />
+          </button>
         </div>
       </nav>
+      {isOpen && (
+        <div className="mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-neutral-200/80 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/95 md:hidden">
+          {navItems.map((item) => (
+            <a key={item.key} href={item.href}>
+              {item.name}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   );
 };

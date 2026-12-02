@@ -107,7 +107,7 @@ const skillFolders: SkillCategory[] = [
 const Skills = () => {
   return (
     <section
-      id="skills"
+      id="skill"
       className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16"
     >
       <div className="mb-10 flex items-center gap-3">

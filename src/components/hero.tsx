@@ -6,7 +6,10 @@ import CallModalForm from "@/common/CallModalForm";
 const Hero = () => {
   const [formIsOpen, setFormIsOpen] = useState(false);
   return (
-    <section className="relative min-h-screen bg-[#f3ede8] overflow-hidden" id="Hero">
+    <section
+      className="relative min-h-screen bg-[#f3ede8] overflow-hidden"
+      id="HERO"
+    >
       <div className="pointer-events-none absolute -bottom-24 -left-24 w-4px h-420px rounded-full border border-orange-300/40" />
       <div className="pointer-events-none absolute -bottom-10 left-10 w-220px h-220px rounded-full border border-orange-300/30" />
 
@@ -33,13 +36,14 @@ const Hero = () => {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#5c4a3a] md:text-lg font-serif">
-            Front-End Developer crafting scalable, responsive, and engaging web
-            applications with React, Next.js, and TypeScript. Bridging
-            engineering precision with seamless digital experiences.
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-[#5c4a3a] md:text-lg font-serif">
+            I specialize in building modern, responsive, and interactive web
+            applications using React, Next.js, and TypeScript. With an
+            engineering background and a passion for technology, I turn ideas
+            into functional and engaging digital experiences.
           </p>
 
-          <div className="mt-20 flex items-center gap-2 sm:gap-3 ">
+          <div className="mt-5 flex items-center gap-2 sm:gap-3 ">
             <button
               type="button"
               onClick={() => setFormIsOpen(true)}
