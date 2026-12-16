@@ -1,8 +1,9 @@
 "use client";
 import { Menu, Moon, Sun } from "lucide-react";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "@/provider/LanguageProvider";
 import { useTheme } from "next-themes";
+import ThemeToggle from "@/common/ThemeToggle";
 
 interface Nav {
   name: string;
@@ -31,30 +32,25 @@ const Navbar = () => {
   const { t, setLanguage, language } = useLanguage();
   const [activeItem, setActiveItem] = useState("work");
   const [isOpen, setIsOpen] = useState(false);
-   const { theme, setTheme, resolvedTheme } = useTheme();
-   const [mounted, setMounted] = useState(false);
-    useEffect(() => {
-      setMounted(true);
-    }, []);
 
-    const isDark = resolvedTheme === "dark";
   return (
     <header className="fixed top-0 flex left-0 z-50 w-full flex-col items-center px-4 pt-6">
-      <nav className="flex items-center justify-between gap-6 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10 dark:border-neutral-800 dark:bg-neutral-900/80 ">
+      <nav className="flex items-center justify-between gap-6 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)]/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10">
         {/* Profile / Brand Info */}
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-sm font-semibold text-neutral-800 shadow-inner dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] text-sm font-semibold text-[var(--text-main)] shadow-inner">
             P
           </span>
-          <div className="hidden flex-col sm:flex ">
-            <span className="text-xs font-bold tracking-tight text-neutral-900">
+          <div className="hidden flex-col sm:flex">
+            <span className="text-xs font-bold tracking-tight text-[var(--text-main)]">
               {t("nav.name")}
             </span>
-            <span className="text-[10px] font-medium tracking-wider text-neutral-400 uppercase">
+            <span className="text-[10px] font-medium tracking-wider text-[var(--text-main)] opacity-60 uppercase">
               Fronted DEVELOPER
             </span>
           </div>
         </div>
+
         {/* NavItems */}
         <div className="hidden items-center gap-2 md:flex lg:gap-3">
           {navItems.map((item) => {
@@ -64,15 +60,15 @@ const Navbar = () => {
                 href={item.href}
                 key={item.name}
                 onClick={() => setActiveItem(item.name)}
-                className={`relative inline-flex group text-xs font-medium transition-colors py-2 duration-200 rounded-full border border-neutral-200 bg-neutral-50 p-2 text-neutral-800 shadow-inner sm:text-sm whitespace-nowrap ${
+                className={`relative inline-flex group text-xs font-medium transition-colors py-2 duration-200 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] p-2 shadow-inner sm:text-sm whitespace-nowrap ${
                   isActive
-                    ? "text-neutral-900 font-semibold"
-                    : "text-neutral-500 hover:text-neutral-900   "
+                    ? "text-[var(--text-main)] font-semibold"
+                    : "text-[var(--text-main)]/70 hover:text-[var(--text-main)]"
                 }`}
               >
                 {t(item.key)}
                 <span
-                  className={`absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-orange-500 origin-left transition-transform duration-300 ease-out ${
+                  className={`absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-[var(--highlight)] origin-left transition-transform duration-300 ease-out ${
                     isActive
                       ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100"
@@ -82,38 +78,37 @@ const Navbar = () => {
             );
           })}
         </div>
-        {/* theme & lang */}
+
+        {/* theme & lang & controls */}
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setTheme(isDark ? "light" : "dark")}
-            aria-label="Toggle Theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50/50 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-300 dark:hover:bg-neutral-700"
-          >
-            {mounted ? (
-              isDark ? (
-                <Sun size={15} />
-              ) : (
-                <Moon size={15} />
-              )
-            ) : (
-              <span className="h-4 w-4" />
-            )}
-          </button>
+          <ThemeToggle />
           {/* lang */}
           <select
-            className="flex h-9 items-center gap-1 rounded-full border border-neutral-200/80 bg-neutral-50/50 px-2.5 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+            className="flex h-9 items-center gap-1 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] px-2.5 text-[var(--text-main)] transition-colors hover:bg-[var(--highlight)]/10 dark:hover:bg-[var(--highlight)]/20 cursor-pointer"
             name="language"
             id="language"
+            value={language}
             onChange={(event) => setLanguage(event.target.value as "fa" | "en")}
           >
-            <option value="en">English</option>
-            <option value="fa">فارسی</option>
+            <option
+              value="en"
+              className="bg-[var(--bg-main)] text-[var(--text-main)]"
+            >
+              English
+            </option>
+            <option
+              value="fa"
+              className="bg-[var(--bg-main)] text-[var(--text-main)]"
+            >
+              فارسی
+            </option>
           </select>
+
           <a
             href="https://github.com/pegahashrafi081-cyber"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg  px-4 py-2 text-xs sm:text-sm font-medium text-neutral-500 transition-colors duration-200 hover:text-orange-500"
+            className="rounded-lg px-2 py-2 text-[var(--text-main)] transition-colors duration-200 hover:text-[var(--highlight)]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -132,21 +127,36 @@ const Navbar = () => {
               <path d="M9 18c-4.51 2-5-2-7-2"></path>
             </svg>
           </a>
+
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Toggle Menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50/50 text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-main)] transition-colors hover:bg-[var(--highlight)]/10 md:hidden"
           >
             <Menu size={20} />
           </button>
         </div>
       </nav>
+
+      {/* Mobile Menu Panel */}
       {isOpen && (
-        <div className="mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-neutral-200/80 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/95 md:hidden">
+        <div className="mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-3 shadow-xl backdrop-blur-md md:hidden">
           {navItems.map((item) => (
-            <a key={item.key} href={item.href}>
-              {item.name}
+            <a
+              key={item.key}
+              href={item.href}
+              onClick={() => {
+                setActiveItem(item.name);
+                setIsOpen(false);
+              }}
+              className={`rounded-lg px-4 py-3 text-sm transition-colors ${
+                activeItem === item.name
+                  ? "bg-[var(--highlight)]/15 text-[var(--text-main)] font-semibold"
+                  : "text-[var(--text-main)]/80 hover:bg-[var(--highlight)]/10 hover:text-[var(--text-main)]"
+              }`}
+            >
+              {t(item.key)}
             </a>
           ))}
         </div>

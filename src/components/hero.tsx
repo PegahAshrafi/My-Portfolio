@@ -1,53 +1,55 @@
 "use client";
 import React, { useState } from "react";
-import { ArrowUpRight, Calendar, ChevronDown, Download } from "lucide-react";
+import { ArrowUpRight, Calendar, Download } from "lucide-react";
 import Image from "next/image";
 import CallModalForm from "@/common/CallModalForm";
+
 const Hero = () => {
   const [formIsOpen, setFormIsOpen] = useState(false);
   return (
     <section
-      className="relative min-h-screen bg-[#f3ede8] overflow-hidden"
+      className="relative min-h-screen bg-(--bg-main) text-(--text-main) overflow-hidden transition-colors duration-300"
       id="HERO"
     >
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-4px h-420px rounded-full border border-orange-300/40" />
-      <div className="pointer-events-none absolute -bottom-10 left-10 w-220px h-220px rounded-full border border-orange-300/30" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-[4px] h-[420px] rounded-full border border-(--border-color)" />
+      <div className="pointer-events-none absolute -bottom-10 left-10 w-[220px] h-[220px] rounded-full border border-(--border-color)" />
 
       <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-20 lg:grid-cols-2 lg:pt-28">
         <div>
-          <div className="flex items-center gap-3  font-mono text-xs">
+          <div className="flex items-center gap-3 font-mono text-xs">
             <span className="relative flex size-3 items-center justify-center">
-              {/*هاله پشتد */}
-              <span className="absolute inline-flex size-3 animate-[pulse_0.8s_cubic-bezier(0.4,0,0.6,1)_infinite]  rounded-full bg-emerald-400/40" />
+              {/* هاله پشت */}
+              <span className="absolute inline-flex size-3 animate-[pulse_0.8s_cubic-bezier(0.4,0,0.6,1)_infinite] rounded-full bg-emerald-400/40" />
               {/* نقطه مرکزی */}
-              <span className=" inline-flex size-2 rounded-full bg-emerald-500" />
+              <span className="inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
+            <span className="text-xs font-mono uppercase tracking-wider opacity-80">
               Available for work
             </span>
           </div>
 
-          <h1 className="mt-6  leading-[1.05] tracking-tight">
-            <span className="block text-neutral-900 font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 leading-[1.05] tracking-tight">
+            <span className="block font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
               Pegah
             </span>
-            <span className="ml-5 block text-orange-600 font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
+            <span className="ml-5 block font-serif text-5xl font-bold leading-tight text-(--highlight) sm:text-6xl lg:text-7xl">
               Ashrafi
             </span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-[#5c4a3a] md:text-lg font-serif">
+          <p className="mt-6 max-w-lg text-base leading-relaxed opacity-85 md:text-lg font-serif">
             I specialize in building modern, responsive, and interactive web
             applications using React, Next.js, and TypeScript. With an
             engineering background and a passion for technology, I turn ideas
             into functional and engaging digital experiences.
           </p>
 
-          <div className="mt-5 flex items-center gap-2 sm:gap-3 ">
+          <div className="mt-5 flex items-center gap-2 sm:gap-3">
+            {/* دکمه اول: Book a call */}
             <button
               type="button"
               onClick={() => setFormIsOpen(true)}
-              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-orange-600 px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-orange-600/30 border-b-2 border-orange-800/40 hover:bg-orange-500 hover:shadow-orange-600/40 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap"
+              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-(--text-main) px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-(--bg-main) shadow-lg border-b-2 border-(--border-color) hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap"
             >
               <span>Book a call</span>
               <Calendar className="size-3.5 sm:size-4 shrink-0 transition-transform group-hover:scale-110" />
@@ -62,7 +64,7 @@ const Hero = () => {
             {/* دکمه دوم: View Projects */}
             <a
               href="#projects"
-              className="flex min-width: 140px flex-1 items-center justify-center gap-2 rounded-full bg-[#eadbca] px-4 py-3 text-sm font-semibold text-[#3b2a1a] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e1c9b1] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border border-(--border-color) bg-(--card-bg) px-4 py-3 text-sm font-semibold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--highlight)/10 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>Projects</span>
               <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
@@ -73,25 +75,24 @@ const Hero = () => {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-width: 140px flex-1 items-center justify-center gap-2 rounded-full bg-[#eadbca] px-4 py-3 text-sm font-semibold text-[#3b2a1a] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e1c9b1] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border border-(--border-color) bg-(--card-bg) px-4 py-3 text-sm font-semibold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--highlight)/10 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>CV</span>
               <Download className="size-3.5 sm:size-4 shrink-0" />
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-neutral-400">
+          <div className="mt-8 flex flex-wrap items-center gap-4 opacity-75">
             <span className="font-mono text-[10px] tracking-[0.25em] uppercase">
               Trusted by
             </span>
-            <span className="h-px w-10 bg-neutral-300"></span>
-            <div className="flex items-center gap-4 opacity-80">
+            <span className="h-px w-10 bg-(--border-color)"></span>
+            <div className="flex items-center gap-4">
               <img
                 src="/react-original.svg"
                 alt="REACT ICON"
                 className="h-[26px] w-[26px] grayscale transition-all duration-200 hover:scale-125 hover:grayscale-0"
               />
-
               <img
                 src="/javascript-original.svg"
                 alt="Js ICON"
@@ -110,9 +111,10 @@ const Hero = () => {
             </div>
           </div>
         </div>
-        {/* ---right  section--- */}
+
+        {/* --- right section --- */}
         <div className="relative w-[min(300px,75vw)] justify-self-center lg:justify-self-end">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-neutral-800 shadow-xl">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-(--border-color) bg-(--card-bg) shadow-xl">
             <Image
               src={"/f2YU5Sp.jpg"}
               alt="portrait"
@@ -122,8 +124,8 @@ const Hero = () => {
               className="object-cover"
             />
           </div>
-          <div className="absolute -left-6 top-7 border rounded-2xl w-12 h-12 grid place-items-center bg-amber-50 shadow-lg animate-float ">
-            <div className="text-orange-600 ">
+          <div className="absolute -left-6 top-7 border border-(--border-color) rounded-2xl w-12 h-12 grid place-items-center bg-(--card-bg) shadow-lg animate-float">
+            <div className="text-(--highlight)">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="26"
@@ -143,8 +145,8 @@ const Hero = () => {
               </svg>
             </div>
           </div>
-          <div className="absolute -right-6 top-60 border rounded-2xl w-12 h-12 grid place-items-center bg-amber-50 shadow-lg animate-float">
-            <div className="text-orange-600 ">
+          <div className="absolute -right-6 top-60 border border-(--border-color) rounded-2xl w-12 h-12 grid place-items-center bg-(--card-bg) shadow-lg animate-float">
+            <div className="text-(--highlight)">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="26"
@@ -167,13 +169,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      {/* <div className="flex justify-center items-center gap-3 mt-3">
-        <span className="bg-neutral-300 h-px w-10  "></span>
-        <a href="#Work" className="border rounded-full ">
-          <ChevronDown />
-        </a>
-        <span className="bg-neutral-300 h-px w-10  "></span>
-      </div> */}
     </section>
   );
 };

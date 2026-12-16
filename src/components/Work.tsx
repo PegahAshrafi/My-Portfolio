@@ -70,14 +70,15 @@ const Work = () => {
   return (
     <section
       id="project"
-      className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16"
+      className="mx-auto w-full max-w-6xl px-4 py-10 text-(--text-main) transition-colors duration-300 sm:px-6 md:px-8 lg:py-16"
     >
       <div className="mb-6 flex items-center gap-3">
-        <span className="h-px w-8 sm:w-12 bg-orange-600" />
-        <span className="font-serif text-sm uppercase tracking-wider text-orange-600 sm:text-base">
+        <span className="h-px w-8 bg-(--highlight) sm:w-12" />
+        <span className="font-serif text-sm uppercase tracking-wider text-(--highlight) sm:text-base">
           My Projects
         </span>
       </div>
+
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visibleProjects.map((project) => (
           <ProjectCard
@@ -98,7 +99,7 @@ const Work = () => {
           <button
             type="button"
             onClick={() => setShowAll((current) => !current)}
-            className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-orange-600 px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-orange-600/30 border-b-2 border-orange-800/40 hover:bg-orange-500 hover:shadow-orange-600/40 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap"
+            className="group flex items-center justify-center gap-1.5 rounded-full border-b-2 border-(--border-color) bg-(--text-main) px-6 py-3.5 text-xs font-semibold text-(--bg-main) shadow-lg transition-all duration-200 whitespace-nowrap hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0.5 active:scale-95 sm:gap-2 sm:text-sm"
           >
             {showAll ? "View less" : "View all projects"}
           </button>

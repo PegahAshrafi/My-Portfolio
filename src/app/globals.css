@@ -1,33 +1,57 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-@theme {
-  --font-sans:
-    var(--font-tajawal), system-ui, -apple-system, BlinkMacSystemFont, Segoe UI,
-    Roboto, sans-serif;
-  --font-display: var(--font-space-grotesk), sans-serif;
-
-  --animate-float: float 4s ease-in-out infinite;
-  --animate-float-delayed: float 4s ease-in-out 2s infinite;
-
-  --color-background: #fcfaf7;
-  --color-foreground: #1a1a1a;
-}
-
-/* Tailwind v4: فعال شدن dark: با کلاس dark روی html */
-
 
 @layer base {
-  body {
-    min-height: 100vh;
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-  }
+:root {
+  color-scheme: light;
+  /* در حالت روشن: */
+  --bg-main: #E7D3A7;       /* زمینه اصلی: کرم */
+  --text-main: #5B0F18;     /* متن‌ها و هدینگ‌ها: زرشکی */
+  --card-bg: #FFFFFF;       /* زمینه کارت‌ها (برای جدا شدن از کرمِ پس‌زمینه) یا شفاف */
+  --border-color: rgba(91, 15, 24, 0.15); /* خطوط کادر: زرشکی ملایم */
+  --highlight: #95BBEA;     /* رنگ تأکیدی: آبی */
+}
 
-  .dark {
-    --color-background: #111111;
-    --color-foreground: #f5f5f5;
-  }
+.dark {
+  color-scheme: dark;
+  /* در حالت تیره: */
+  --bg-main: #0B0B0B;       /* زمینه اصلی: مشکی عمیق */
+  --text-main: #95BBEA;     /* متن‌ها و هدینگ‌ها: آبی گل‌گندمی */
+  --card-bg: #141414;       /* زمینه کارت‌ها: کمی روشن‌تر از مشکی مطلق */
+  --border-color: rgba(149, 187, 234, 0.2); /* خطوط کادر: آبی ملایم */
+  --highlight: #5B0F18;     /* رنگ تأکیدی: زرشکی */
+}
+.my-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+.my-button {
+  background-color: var(--text-main); /* توی لایت زرشکی میشه، توی دارک آبی */
+  color: var(--bg-main);              /* رنگ متنش معکوس میشه و خوانا می‌مونه */
+}
+.navbar {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* لینک‌های منو */
+.navbar a {
+  color: var(--text-main);
+  transition: opacity 0.2s ease;
+}
+
+.navbar a:hover {
+  opacity: 0.75;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+   min-height: 100vh;
+}
 }
 
 html {
@@ -44,4 +68,3 @@ html {
     transform: translateY(-10px);
   }
 }
-

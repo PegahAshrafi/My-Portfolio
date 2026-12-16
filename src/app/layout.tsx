@@ -35,7 +35,11 @@ export default function RootLayout({
         className={`${tajawal.variable} ${space_Grote.variable} font-sans antialiased`}
       >
         <LanguageProvider>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            enableSystem={false}
+          >
             {children}
           </ThemeProvider>
         </LanguageProvider>

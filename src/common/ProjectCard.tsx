@@ -21,21 +21,23 @@ const ProjectCard = ({
 }: Project) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <article className="group relative h-[430px] w-full overflow-hidden rounded-[28px] border border-[#e6c9a8] bg-[#f28c28] p-2">
-      <div className="relative h-full overflow-hidden rounded-[20px] bg-[#f28c28]">
-        {/* تصویر پروژه؛ در حالت عادی پایین کارت است و با هاور بالا می‌آید */}
+    <article className="group relative h-[430px] w-full overflow-hidden rounded-[28px] border border-(--border-color) bg-(--card-bg) p-2 transition-all duration-300">
+      <div className="relative h-full overflow-hidden rounded-[20px] bg-(--bg-main)">
+        {/* تصویر پروژه */}
         <img
           className="absolute inset-0 h-full w-full translate-y-[30%] object-cover transition-transform duration-700 ease-out group-hover:translate-y-0"
           src={image}
           alt={title}
         />
-        <div className="absolute top-4 right-4 z-20 flex items-center gap-2 opacity-50 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0 -translate-y-2">
+
+        {/* دکمه‌های بالا: Demo و GitHub */}
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-2 -translate-y-2 opacity-50 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
           {liveUrl && (
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-full bg-[#f4eadb] px-3.5 py-1.5 text-xs font-semibold text-[#3b2a1a] shadow-md transition-all hover:bg-[#ea580c] hover:text-white"
+              className="flex items-center gap-1.5 rounded-full border border-(--border-color) bg-(--card-bg) px-3.5 py-1.5 text-xs font-semibold text-(--text-main) shadow-md transition-all hover:bg-(--text-main) hover:text-(--bg-main)"
             >
               <ExternalLink size={14} />
               <span>Demo</span>
@@ -47,12 +49,12 @@ const ProjectCard = ({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-full bg-[#f4eadb] px-3.5 py-1.5 text-xs font-semibold text-[#3b2a1a] shadow-md transition-all hover:bg-[#ea580c] hover:text-white"
+              className="flex items-center gap-1.5 rounded-full border border-(--border-color) bg-(--card-bg) px-3.5 py-1.5 text-xs font-semibold text-(--text-main) shadow-md transition-all hover:bg-(--text-main) hover:text-(--bg-main)"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -69,6 +71,7 @@ const ProjectCard = ({
             </a>
           )}
         </div>
+
         {/* پنل اطلاعات */}
         <div
           style={{
@@ -76,16 +79,16 @@ const ProjectCard = ({
               ? "none"
               : "polygon(0% 0%, 54% 0%, 65% 22%, 100% 22%, 100% 100%, 0% 100%)",
           }}
-          className={`absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between rounded-[28px] bg-[#f5ede2] p-6 shadow-[0_-6px_20px_rgba(0,0,0,0.04)] transition-all duration-300 ${
-            isOpen ? "top-0 h-full overflow-y-auto" : "height:190px"
+          className={`absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between rounded-[28px] border-t border-(--border-color) bg-(--card-bg) p-6 text-(--text-main) shadow-[0_-6px_20px_rgba(0,0,0,0.08)] transition-all duration-300 ${
+            isOpen ? "top-0 h-full overflow-y-auto" : "h-[190px]"
           }`}
         >
           <div className="flex h-full flex-col">
-            <div className="flex justify-end">
+            <div className="flex justify-end text-(--highlight)">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
-                height="30"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -99,24 +102,22 @@ const ProjectCard = ({
               </svg>
             </div>
 
-            <div className="h-35 ">
-              <div className=" translate-top-3 flex items-center justify-between text-xs text-slate-600">
-                <span>{year}</span>
-              </div>
+            <div className="flex flex-1 flex-col justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900">
-                  {title}
-                </h3>
-
-                <p className="line-clamp-2 text-sm leading-5 text-slate-500">
+                <div className="text-xs font-mono opacity-65">
+                  <span>{year}</span>
+                </div>
+                <h3 className="mt-1 text-lg font-bold">{title}</h3>
+                <p className="mt-1 line-clamp-2 text-sm leading-5 opacity-80 font-serif">
                   {description}
                 </p>
               </div>
-              <div className="mt-3 flex flex-wrap gap-1">
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {tags?.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-block rounded-md border border-stone-400/60 bg-transparent px-1.5 py-1 text-xs font-medium text-stone-700"
+                    className="inline-block rounded-md border border-(--border-color) bg-(--bg-main) px-2 py-0.5 text-xs font-medium text-(--text-main) opacity-90"
                   >
                     {tag}
                   </span>
