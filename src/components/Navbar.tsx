@@ -38,7 +38,7 @@ const Navbar = () => {
       <nav className="flex items-center justify-between gap-6 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)]/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10">
         {/* Profile / Brand Info */}
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] text-sm font-semibold text-[var(--text-main)] shadow-inner">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] text-sm font-semibold text-[var(--text-main)] shadow-inner">
             P
           </span>
           <div className="hidden flex-col sm:flex">

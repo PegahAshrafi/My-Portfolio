@@ -116,7 +116,7 @@ const Hero = () => {
         <div className="relative w-[min(300px,75vw)] justify-self-center lg:justify-self-end">
           <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-(--border-color) bg-(--card-bg) shadow-xl">
             <Image
-              src={"/f2YU5Sp.jpg"}
+              src={"/herogirl.jpg"}
               alt="portrait"
               fill
               priority
