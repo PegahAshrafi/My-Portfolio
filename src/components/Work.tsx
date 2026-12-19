@@ -79,16 +79,14 @@ const Work = () => {
       className="section-burgundy w-full py-16 transition-colors duration-300 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
-        {/* عنوان بخش با رنگ موتد/هایلایت بورگاندی */}
-        <div className="mb-10 flex items-center gap-3">
-          <span className="h-px w-8 bg-[var(--sec-muted)] sm:w-12 opacity-60" />
-          <span className="font-serif text-sm uppercase tracking-wider text-[var(--sec-muted)] sm:text-base">
+        <div className="mb-10 flex items-center gap-3 ">
+          <span className="h-px w-8 sm:w-12 bg-[var(--sec-muted)]   opacity-60" />
+          <span className="font-serif mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4x text-[var(--sec-muted)]">
             My Projects
           </span>
         </div>
 
-        {/* گرید پروژه‌ها */}
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className=" mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleProjects.map((project) => (
             <ProjectCard
               key={project.id}
@@ -103,13 +101,12 @@ const Work = () => {
           ))}
         </div>
 
-        {/* دکمه View all projects هماهنگ با تم */}
         {projects.length > 3 && (
           <div className="mt-12 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAll((current) => !current)}
-              className="group flex items-center justify-center gap-1.5 rounded-full border border-[var(--sec-border)] bg-[var(--sec-btn-bg)] px-8 py-3.5 text-xs font-semibold text-[var(--sec-btn-text)] shadow-lg transition-all duration-200 whitespace-nowrap hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0.5 active:scale-95 sm:gap-2 sm:text-sm"
+              className="group flex items-center justify-center gap-1.5 rounded-full border border-[var(--sec-border)] bg-[var(--sec-btn-bg)] px-8 py-3.5  font-bold text-[var(--sec-btn-text)] shadow-lg transition-all duration-200 whitespace-nowrap hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0.5 active:scale-95 sm:gap-2 text-lg sm:text-xl lg:text-2xl "
             >
               {showAll ? "View less" : "View all projects"}
             </button>

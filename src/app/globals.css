@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* @theme{
+  --color-bg-ligh:#5b0f18;
+} */
 /* بخش کرم */
 .section-cream {
   --sec-bg: #e7d3a7;
@@ -53,7 +56,7 @@
   --sec-card: #5B0F18;
   --sec-border: #3f4e3c;
   --sec-highlight: #ecdec1; /* کرم ملایم پالت */
-  --sec-btn-bg: #FBF7F8;
+  --sec-btn-bg: #e7d3a7;
   --sec-btn-text: #5B0F18;
 
   background-color: var(--sec-bg);

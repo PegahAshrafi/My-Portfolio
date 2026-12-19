@@ -1,8 +1,6 @@
 "use client";
-
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import React from "react";
+import { useEffect, useState, useRef } from "react";
 
 const GitHubCalendarDynamic = dynamic(
   () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
@@ -20,6 +18,14 @@ const About = () => {
   useEffect(() => {
     setMounted(true);
   }, []);
+  const calRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mounted && calRef.current) {
+      // اسکرول کامل به سمت راست
+      calRef.current.scrollLeft = calRef.current.scrollWidth;
+    }
+  }, [mounted]);
 
   return (
     <section
@@ -29,9 +35,9 @@ const About = () => {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
         {/* هدر بخش Experience */}
         <div className="mb-8 flex items-center gap-3">
-          <span className="h-px w-8 bg-[var(--sec-highlight)] sm:w-12" />
-          <span className="font-serif text-sm uppercase tracking-wider text-[var(--sec-highlight)] sm:text-base">
-            Experience
+          <span className="h-px w-8 sm:w-12 bg-[var(--sec-highlight)] " />
+          <span className="font-serif mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4x text-[var(--sec-highlight)] l">
+            About Me
           </span>
         </div>
 
@@ -117,37 +123,28 @@ const About = () => {
         </div>
 
         {/* بخش تقویم گیت‌هاب */}
-        <div className="mt-14 pt-6">
+        <div
+          className="mt-14 pt-6 ref={calRef}
+  w-full overflow-x-auto rounded-2xl  p-5 shadow-lg backdrop-blur sm:p-6"
+        >
           <h2 className="mb-4 font-serif text-3xl font-bold tracking-tight text-[var(--sec-highlight)] sm:text-4xl">
             GitHub Contributions
           </h2>
-          <div className="w-full overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 shadow-lg backdrop-blur sm:p-6">
-            <div className="flex min-w-[650px] justify-center sm:min-w-full">
+          <div
+            dir="rtl"
+            className="w-full overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 shadow-lg backdrop-blur sm:p-6"
+          >
+            
+            <div dir="ltr" className="inline-block min-w-max">
               {mounted ? (
                 <GitHubCalendarDynamic
                   username="pegahashrafi"
                   blockSize={12}
                   blockMargin={4}
                   fontSize={13}
-                  theme={{
-                    light: [
-                      "#f2eada",
-                      "#e2c689",
-                      "#c8d3c1",
-                      "#5b0f18",
-                      "#3d0a11",
-                    ],
-                    dark: [
-                      "#1f1f1f",
-                      "#3f4e3c",
-                      "#7b8b6f",
-                      "#e2c689",
-                      "#f9f6f1",
-                    ],
-                  }}
                 />
               ) : (
-                <div className="h-36 w-full animate-pulse rounded-lg bg-[var(--sec-bg)]/30" />
+                <div className="h-36 w-full min-w-[700px] animate-pulse rounded-lg bg-[var(--sec-bg)]/30" />
               )}
             </div>
           </div>

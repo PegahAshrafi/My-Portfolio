@@ -25,8 +25,8 @@ const ProjectCard = ({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <article className="group relative h-[430px] w-full overflow-hidden rounded-[28px] border border-[var(--sec-border)] bg-[var(--sec-card)] p-2 transition-all duration-300">
-      <div className="relative h-full overflow-hidden rounded-[20px] bg-[var(--sec-bg)]">
+    <article className="group relative h-[430px] w-full overflow-hidden rounded-[28px] border  bg-[#e7d3a7]  p-2 transition-all duration-300">
+      <div className="relative h-full overflow-hidden rounded-[20px] ">
         {/* تصویر پروژه */}
         <img
           className="absolute inset-0 h-full w-full translate-y-[30%] object-cover transition-transform duration-700 ease-out group-hover:translate-y-0"
@@ -89,36 +89,15 @@ const ProjectCard = ({
         >
           <div className="flex h-full flex-col">
             {/* فلش باز و بسته شدن */}
-            <div className="flex justify-end text-[var(--sec-border)]">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`transition-transform duration-300 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden="true"
-              >
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-            </div>
+            <div className="flex justify-end text-[var(--sec-border)]"></div>
 
-            <div className="flex flex-1 flex-col justify-between">
+            <div className="text-[#e2c689] flex flex-1 flex-col justify-between">
               <div>
-                <div className="text-xs font-mono text-[#e2c689] opacity-80">
+                <div className="text-xs font-mono  opacity-80">
                   <span>{year}</span>
                 </div>
-                <h3 className="mt-1 text-lg font-bold text-[#f9f6f1]">
-                  {title}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-sm leading-5 text-[#f2eada] opacity-85 font-serif">
+                <h3 className="mt-1 text-lg font-bold ">{title}</h3>
+                <p className="mt-1 line-clamp-2 text-sm leading-5  opacity-85 font-serif">
                   {description}
                 </p>
               </div>
@@ -128,7 +107,7 @@ const ProjectCard = ({
                 {tags?.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-block rounded-md border border-[var(--sec-border)]/40 bg-[var(--sec-bg)]/20 px-2 py-0.5 text-xs font-medium text-[#f9f6f1] backdrop-blur-sm"
+                    className="inline-block rounded-md border border-[var(--sec-border)]/40 bg-[var(--sec-bg)]/20 px-2 py-0.5 text-xs font-medium backdrop-blur-sm"
                   >
                     {tag}
                   </span>
