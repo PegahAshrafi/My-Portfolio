@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUp, ArrowUpRight, Calendar, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Calendar, Mail } from "lucide-react";
 import React from "react";
 
 const Contact = () => {
@@ -11,131 +11,155 @@ const Contact = () => {
     {
       id: "01",
       name: "EMAIL",
-      icon: <Mail className="w-4 h-4 text-orange-600" />,
+      icon: <Mail className="h-4 w-4 text-[var(--sec-highlight)]" />,
       href: `mailto:${myEmail}?subject=Project%20Inquiry`,
       isExternal: false,
     },
     {
       id: "02",
       name: "WHATSAPP",
-      icon: <Phone className="w-4 h-4 text-orange-600" />,
-      href: `https://wa.me/${whatsappNumber}`,
-      isExternal: true,
-    },
-    {
-      id: "03",
-      name: "BOOK A CALL",
-      icon: <Calendar className="w-4 h-4 text-orange-600" />,
-      href: bookingLink,
-      isExternal: true,
-    },
-    {
-      id: "04",
-      name: "Linkdin",
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="22"
-          height="22"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="lucide lucide-linkedin text-orange-600"
+          className="text-[var(--sec-highlight)]"
           aria-hidden="true"
         >
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect width="4" height="12" x="2" y="9"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
         </svg>
       ),
-      href: ` https://www.linkedin.com/`,
+      href: `https://wa.me/${whatsappNumber}`,
+      isExternal: true,
+    },
+    {
+      id: "03",
+      name: "BOOK A CALL",
+      icon: <Calendar className="h-4 w-4 text-[var(--sec-highlight)]" />,
+      href: bookingLink,
+      isExternal: true,
+    },
+    {
+      id: "04",
+      name: "LINKEDIN",
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="text-[var(--sec-highlight)]"
+          aria-hidden="true"
+        >
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+      ),
+      href: "https://www.linkedin.com/",
       isExternal: true,
     },
   ];
+
   return (
     <section
       id="Contact"
-      className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16"
+      className="section-burgundy w-full py-16 transition-colors duration-300 lg:py-24"
     >
-      <div className="mb-6 flex items-center gap-3">
-        <span className="h-px w-8 sm:w-12 bg-orange-600" />
-        <span className="font-serif text-sm uppercase tracking-wider text-orange-600 sm:text-base">
-          Contact
-        </span>
-      </div>
-
-      {/* Main Heading */}
-      <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-8 leading-tight">
-        Let’s build <br />
-        something useful
-      </h1>
-
-      {/* Description */}
-      <p className="text-neutral-600 text-base sm:text-lg mb-8 leading-relaxed">
-        Share what you’re working on and I’ll get back to you within a day.
-        Prefer chat? Reach me directly.
-      </p>
-
-      {/* Live Availability Card */}
-      <div className="border border-neutral-300 rounded-2xl p-6 mb-12 bg-white/50 backdrop-blur-sm relative overflow-hidden">
-        {/* Vertical Green Accent Line */}
-        <div className="absolute left-0 top-6 bottom-6 w-1 bg-emerald-500 rounded-r"></div>
-
-        <div className="text-xs font-mono tracking-wider text-neutral-700 uppercase mb-3 flex items-center gap-2">
-          <span className="text-orange-600 font-semibold">01</span>
-          <span>·</span>
-          <span>LIVE AVAILABILITY</span>
-        </div>
-
-        <div className="flex items-center gap-2 mb-2">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-          <span className="text-lg font-bold text-neutral-900">
-            Available for work
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
+        {/* عنوان سکشن */}
+        <div className="mb-6 flex items-center gap-3">
+          <span className="h-px w-8 bg-[var(--sec-highlight)] opacity-60 sm:w-12" />
+          <span className="font-serif text-sm font-semibold uppercase tracking-wider text-[var(--sec-highlight)] sm:text-base">
+            Contact
           </span>
         </div>
-        <p className="text-sm text-neutral-600 pl-4.5">
-          Currently accepting new projects and collaborations.
+
+        {/* تیتر اصلی */}
+        <h2 className="mb-6 font-serif text-4xl font-extrabold leading-tight tracking-tight text-[var(--sec-text)] sm:text-5xl">
+          Let’s build <br />
+          something useful
+        </h2>
+
+        {/* توضیحات */}
+        <p className="mb-10 max-w-2xl text-base leading-relaxed text-[var(--sec-muted)] sm:text-lg">
+          Share what you’re working on and I’ll get back to you within a day.
+          Prefer chat? Reach me directly.
         </p>
-      </div>
-      {/* Direct Channels Section */}
-      <div>
-        <div className="text-xs font-mono tracking-wider text-orange-600 uppercase mb-4 flex items-center gap-2">
-          <span>04</span>
-          <span>·</span>
-          <span className="text-neutral-700">DIRECT CHANNELS</span>
-        </div>
-        <div className="divide-y divide-neutral-300 border-t border-b border-neutral-300">
-          {channels.map((channel) => (
-            <a
-              key={channel.id}
-              href={channel.href}
-              target={channel.isExternal ? "_blank" : undefined}
-              rel={channel.isExternal ? "noopener noreferrer" : undefined}
-              className="group flex items-center justify-between py-4 transition-colors hover:bg-neutral-200/50 px-2 rounded-lg"
-            >
-              <div className="flex items-center gap-4">
-                <span className="text-xs font-mono text-orange-600 font-medium">
-                  {channel.id}
-                </span>
-                <span className="p-1">{channel.icon}</span>
-                <span className="text-xs tracking-widest font-mono font-medium text-neutral-800 group-hover:text-neutral-950">
-                  {channel.name}
-                </span>
-              </div>
 
-              <ArrowUpRight className="w-4 h-4 text-neutral-600 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900" />
-            </a>
-          ))}
+        {/* کارت وضعیت در دسترس بودن (Live Availability) */}
+        <div className="relative mb-12 overflow-hidden rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 backdrop-blur-sm transition-all duration-300">
+          {/* خط عمودی سبز سدری */}
+          <div className="absolute bottom-6 left-0 top-6 w-1 rounded-r bg-[#c8d3c1]" />
+
+          <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-wider text-[var(--sec-muted)]">
+            <span className="font-semibold text-[var(--sec-highlight)]">
+              01
+            </span>
+            <span>·</span>
+            <span>LIVE AVAILABILITY</span>
+          </div>
+
+          <div className="mb-2 flex items-center gap-2">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c8d3c1] opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#c8d3c1]" />
+            </span>
+            <span className="text-lg font-bold text-[var(--sec-text)]">
+              Available for work
+            </span>
+          </div>
+          <p className="pl-4.5 text-sm text-[var(--sec-muted)]">
+            Currently accepting new projects and collaborations.
+          </p>
+        </div>
+
+        {/* بخش کانال‌های ارتباط مستقیم */}
+        <div>
+          <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--sec-muted)]">
+            <span className="font-semibold text-[var(--sec-highlight)]">
+              04
+            </span>
+            <span>·</span>
+            <span>DIRECT CHANNELS</span>
+          </div>
+
+          <div className="divide-y divide-[var(--sec-border)] border-b border-t border-[var(--sec-border)]">
+            {channels.map((channel) => (
+              <a
+                key={channel.id}
+                href={channel.href}
+                target={channel.isExternal ? "_blank" : undefined}
+                rel={channel.isExternal ? "noopener noreferrer" : undefined}
+                className="group flex items-center justify-between rounded-lg px-3 py-4 transition-colors duration-200 hover:bg-[var(--sec-card)]/70"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-xs font-semibold text-[var(--sec-highlight)]">
+                    {channel.id}
+                  </span>
+                  <span className="p-1">{channel.icon}</span>
+                  <span className="font-mono text-xs font-medium tracking-widest text-[var(--sec-text)] group-hover:text-[var(--sec-highlight)]">
+                    {channel.name}
+                  </span>
+                </div>
+
+                <ArrowUpRight className="h-4 w-4 text-[var(--sec-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--sec-text)]" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
-
-      {/* Scroll to Top Button */}
     </section>
   );
 };

@@ -1,8 +1,7 @@
 "use client";
-import { Menu, Moon, Sun } from "lucide-react";
-import { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { Menu } from "lucide-react";
 import { useLanguage } from "@/provider/LanguageProvider";
-import { useTheme } from "next-themes";
 import ThemeToggle from "@/common/ThemeToggle";
 
 interface Nav {
@@ -28,25 +27,27 @@ const navItems: Nav[] = [
   },
   { name: "contact", key: "nav.contact", href: "#Contact" },
 ];
+
 const Navbar = () => {
   const { t, setLanguage, language } = useLanguage();
-  const [activeItem, setActiveItem] = useState("work");
+  const [activeItem, setActiveItem] = useState("Home");
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 flex left-0 z-50 w-full flex-col items-center px-4 pt-6">
-      <nav className="flex items-center justify-between gap-6 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)]/80 px-4 py-2.5 shadow-sm backdrop-blur-md transition-all md:gap-10">
+    <header className="fixed top-0 left-0 z-50 flex w-full flex-col items-center px-4 pt-6">
+      <nav className="w- Navbar flex items-center justify-between gap-6 rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/85 px-4 py-2.5 shadow-md backdrop-blur-md transition-colors duration-300 md:gap-10">
         {/* Profile / Brand Info */}
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-color)] text-sm font-semibold text-[var(--text-main)] shadow-inner">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] text-xl font-serif font-bold  shadow-inner">
             P
           </span>
+
           <div className="hidden flex-col sm:flex">
-            <span className="text-xs font-bold tracking-tight text-[var(--text-main)]">
+            <span className="text-xs font-bold tracking-tight text-[var(--nav-text)]">
               {t("nav.name")}
             </span>
-            <span className="text-[10px] font-medium tracking-wider text-[var(--text-main)] opacity-60 uppercase">
-              Fronted DEVELOPER
+            <span className="text-[10px] font-medium tracking-wider opacity-75 text-[var(--nav-text)] uppercase">
+              Frontend Developer
             </span>
           </div>
         </div>
@@ -60,18 +61,20 @@ const Navbar = () => {
                 href={item.href}
                 key={item.name}
                 onClick={() => setActiveItem(item.name)}
-                className={`relative inline-flex group text-xs font-medium transition-colors py-2 duration-200 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] p-2 shadow-inner sm:text-sm whitespace-nowrap ${
+                className={`relative group inline-flex items-center font-bold transition-all duration-300 py-2 px-3 rounded-full border shadow-inner sm:text-sm whitespace-nowrap ${
                   isActive
-                    ? "text-[var(--text-main)] font-semibold"
-                    : "text-[var(--text-main)]/70 hover:text-[var(--text-main)]"
+                    ? "bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] border-transparent font-semibold shadow-md"
+                    : "bg-[var(--nav-card)] text-[var(--nav-text)] border-[var(--nav-border-card)]  hover:opacity-90"
                 }`}
               >
                 {t(item.key)}
+
+                {/* خط زیرین هاور به رنگ زرشکی */}
                 <span
-                  className={`absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-[var(--highlight)] origin-left transition-transform duration-300 ease-out ${
+                  className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[var(--nav-hover-line)] origin-center transition-transform duration-300 ease-out ${
                     isActive
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
+                      ? "scale-x-100 opacity-100"
+                      : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
                   }`}
                 />
               </a>
@@ -80,35 +83,28 @@ const Navbar = () => {
         </div>
 
         {/* theme & lang & controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 ">
           <ThemeToggle />
-          {/* lang */}
+
+          {/* انتخاب زبان */}
           <select
-            className="flex h-9 items-center gap-1 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] px-2.5 text-[var(--text-main)] transition-colors hover:bg-[var(--highlight)]/10 dark:hover:bg-[var(--highlight)]/20 cursor-pointer"
+            className="flex h-9 items-center rounded-full border border-[var(--nav-border-card)] font-bold  px-2.5 py- text-xs sm:text-sm bg-[var(--nav-active-bg)] text-[var(--nav-active-text)]  transition-colors cursor-pointer focus:outline-none"
             name="language"
             id="language"
             value={language}
             onChange={(event) => setLanguage(event.target.value as "fa" | "en")}
           >
-            <option
-              value="en"
-              className="bg-[var(--bg-main)] text-[var(--text-main)]"
-            >
-              English
-            </option>
-            <option
-              value="fa"
-              className="bg-[var(--bg-main)] text-[var(--text-main)]"
-            >
-              فارسی
-            </option>
+            <option value="en">English</option>
+            <option value="fa">فارسی</option>
           </select>
 
+          {/* GitHub link */}
           <a
             href="https://github.com/pegahashrafi081-cyber"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg px-2 py-2 text-[var(--text-main)] transition-colors duration-200 hover:text-[var(--highlight)]"
+            aria-label="GitHub Profile"
+            className="rounded-full p-2 bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] transition-colors duration-200 hover:opacity-75"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -128,37 +124,41 @@ const Navbar = () => {
             </svg>
           </a>
 
+          {/* منوی همبرگری موبایل */}
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Toggle Menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-main)] transition-colors hover:bg-[var(--highlight)]/10 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-card)] text-[var(--nav-text)] transition-colors md:hidden"
           >
             <Menu size={20} />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Panel */}
+      {/* منوی بازشونده موبایل */}
       {isOpen && (
-        <div className="mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-3 shadow-xl backdrop-blur-md md:hidden">
-          {navItems.map((item) => (
-            <a
-              key={item.key}
-              href={item.href}
-              onClick={() => {
-                setActiveItem(item.name);
-                setIsOpen(false);
-              }}
-              className={`rounded-lg px-4 py-3 text-sm transition-colors ${
-                activeItem === item.name
-                  ? "bg-[var(--highlight)]/15 text-[var(--text-main)] font-semibold"
-                  : "text-[var(--text-main)]/80 hover:bg-[var(--highlight)]/10 hover:text-[var(--text-main)]"
-              }`}
-            >
-              {t(item.key)}
-            </a>
-          ))}
+        <div className="Navbar mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/95 p-3 shadow-xl backdrop-blur-md md:hidden">
+          {navItems.map((item) => {
+            const isActive = activeItem === item.name;
+            return (
+              <a
+                key={item.key}
+                href={item.href}
+                onClick={() => {
+                  setActiveItem(item.name);
+                  setIsOpen(false);
+                }}
+                className={`rounded-lg px-4 py-2.5 text-sm transition-all duration-200 ${
+                  isActive
+                    ? "bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] font-semibold"
+                    : "text-[var(--nav-text)] hover:bg-[var(--nav-card)]"
+                }`}
+              >
+                {t(item.key)}
+              </a>
+            );
+          })}
         </div>
       )}
     </header>

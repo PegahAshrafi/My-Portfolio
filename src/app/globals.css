@@ -1,58 +1,74 @@
 @import "tailwindcss";
 
-@layer base {
-:root {
-  color-scheme: light;
-  /* در حالت روشن: */
-  --bg-main: #E7D3A7;  
- /* زمینه اصلی: کرم */
-  --text-main:#ffffff ;     /* متن‌ها و هدینگ‌ها: زرشکی */
-  --card-bg:#5B0F18 ;       /* زمینه کارت‌ها (برای جدا شدن از کرمِ پس‌زمینه) یا شفاف */
-  --border-color: rgba(91, 15, 24, 0.15); /* خطوط کادر: زرشکی ملایم */
-  --highlight: #95BBEA;     /* رنگ تأکیدی: آبی */
+/* بخش کرم */
+.section-cream {
+  --sec-bg: #e7d3a7;
+  --sec-text: #3d0a11;
+  --sec-card: #3f4e3c;
+  --sec-border: #ed8997;
+  --sec-highlight: #5b0f18;
+
+  background-color: var(--sec-bg);
+  color: var(--sec-text);
+}
+/* حالت دارک مود برای بخش کرم */
+.dark .section-cream {
+  --sec-bg: #141414;
+  --sec-text: #f3f4f6;
+  --sec-muted: #9ca3af;
+  --sec-card: #1f1f1f;
+  --sec-border: #3f4e3c;
+}
+.dark .section-cream {
+  --sec-bg: #171516;
+  --sec-text: #f9f6f1;
+  --sec-card: #242021;
+  --sec-border: #3f4e3c;
+  --sec-highlight: #ed8997;
+}
+.Navbar {
+  --nav-bg: #f2eada;
+  --nav-text: #5b0f18;
+  --nav-card: #c8d3c1; /* کم‌رنگ، شفاف و مات */
+  --nav-border-card: #b2c0aa; /* بوردر ملایم */
+  --nav-hover-line: #5b0f18;
+  --nav-active-bg: #5b0f18;
+  --nav-active-text: #c8d3c1;
+}
+.dark .Navbar {
+  --nav-bg: #0f1011;
+  --nav-text: #f9f6f1;
+  --nav-card: #273026; /* سدری تیره و مات برای دارک‌مود */
+  --nav-border-card: #3f4e3c;
+  --nav-hover-line: #c44758;
+  --nav-active-bg: #f2eada;
+  --nav-active-text: #1a0407;
 }
 
-.dark {
-  color-scheme: dark;
-  /* در حالت تیره: */
-  --bg-main: #0B0B0B;       /* زمینه اصلی: مشکی عمیق */
-  --text-main: #95BBEA;     /* متن‌ها و هدینگ‌ها: آبی گل‌گندمی */
-  --card-bg: #141414;       /* زمینه کارت‌ها: کمی روشن‌تر از مشکی مطلق */
-  --border-color: rgba(149, 187, 234, 0.2); /* خطوط کادر: آبی ملایم */
-  --highlight: #5B0F18;     /* رنگ تأکیدی: زرشکی */
-}
-.my-card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-}
-.my-button {
-  background-color: var(--text-main); /* توی لایت زرشکی میشه، توی دارک آبی */
-  color: var(--bg-primary);              /* رنگ متنش معکوس میشه و خوانا می‌مونه */
-}
-.navbar {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  border-bottom: 1px solid var(--border-color);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+.section-burgundy {
+  --sec-bg: #5B0F18;
+  --sec-text: #FBF7F8;
+  --sec-muted: #3f4e3c;
+  --sec-card: #5B0F18;
+  --sec-border: #3f4e3c;
+  --sec-highlight: #ecdec1; /* کرم ملایم پالت */
+  --sec-btn-bg: #FBF7F8;
+  --sec-btn-text: #5B0F18;
+
+  background-color: var(--sec-bg);
+  color: var(--sec-text);
 }
 
-/* لینک‌های منو */
-.navbar a {
-  color: var(--text-main);
-  transition: opacity 0.2s ease;
-}
-
-.navbar a:hover {
-  opacity: 0.75;
-}
-
-body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  transition: background-color 0.3s ease, color 0.3s ease;
-   min-height: 100vh;
-}
+.dark .section-burgundy {
+  --sec-bg: #220509;
+  --sec-text: #F3F4F6;
+  --sec-muted: #D1B3B7;
+  --sec-card: #2E080D;
+  --sec-border: rgba(255, 255, 255, 0.15);
+  --sec-highlight: #e2c689;
+  --sec-btn-bg: #F3F4F6;
+  --sec-btn-text: #220509;
 }
 
 html {
@@ -62,10 +78,14 @@ html {
 @keyframes float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-15px);
   }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
