@@ -1,91 +1,90 @@
 "use client";
+
 import React, { useState } from "react";
 import { ArrowUpRight, Calendar, Download } from "lucide-react";
 import Image from "next/image";
+import { useLanguage } from "@/provider/LanguageProvider";
 import CallModalForm from "@/common/CallModalForm";
 
-const Hero = () => {
+export const Hero = () => {
+  const { t } = useLanguage();
   const [formIsOpen, setFormIsOpen] = useState(false);
+
   return (
     <section
       className="section-cream relative min-h-screen overflow-hidden transition-colors duration-300"
       id="HERO"
     >
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-[4px] h-[420px] rounded-full border	border-[var(--sec-border)]" />
-      <div className="pointer-events-none absolute -bottom-10 left-10 w-[220px] h-[220px] rounded-full border	border-[var(--sec-border)]" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-[4px] h-[420px] rounded-full border border-[var(--sec-border)]" />
+      <div className="pointer-events-none absolute -bottom-10 left-10 w-[220px] h-[220px] rounded-full border border-[var(--sec-border)]" />
 
-      <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-20 lg:grid-cols-2 lg:pt-28">
+      <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
         <div>
+          {/* Status Badge */}
           <div className="flex items-center gap-3 font-mono text-xs">
             <span className="relative flex size-3 items-center justify-center">
-              {/* هاله پشت */}
               <span className="absolute inline-flex size-3 animate-[pulse_0.8s_cubic-bezier(0.4,0,0.6,1)_infinite] rounded-full bg-emerald-400/40" />
-              {/* نقطه مرکزی */}
               <span className="inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
             <span className="text-xs font-mono uppercase tracking-wider opacity-80">
-              Available for work
+              {t("hero.status")}
             </span>
           </div>
 
+          {/* Name Heading */}
           <h1 className="mt-6 leading-[1.05] tracking-tight">
-            <span className="block font-serif text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl">
-              Frontend
+            <span className="block font-serif text-7xl font-bold leading-tight sm:text-8xl">
+              {t("hero.firstName")}
             </span>
-            <span className="ml-5 block font-serif text-5xl font-bold leading-tight text-(--highlight) sm:text-6xl lg:text-7xl">
-              Developer
+            <span className="ms-5 block font-serif text-7xl font-bold leading-tight text-[var(--highlight)] sm:text-8xl">
+              {t("hero.lastName")}
             </span>
           </h1>
 
+          {/* Description */}
           <p className="mt-6 max-w-lg text-base leading-relaxed opacity-85 md:text-lg font-serif">
-            I specialize in building modern, responsive, and interactive web
-            applications using React, Next.js, and TypeScript. With an
-            engineering background and a passion for technology, I turn ideas
-            into functional and engaging digital experiences.
+            {t("hero.description")}
           </p>
 
+          {/* Action Buttons */}
           <div className="mt-5 flex items-center gap-2 sm:gap-3">
-            {/* دکمه اول: Book a call */}
             <button
               type="button"
               onClick={() => setFormIsOpen(true)}
               className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)] px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
-              <span>Book a call</span>
+              <span>{t("hero.bookCall")}</span>
               <Calendar className="size-3.5 sm:size-4 shrink-0 transition-transform group-hover:scale-110" />
             </button>
 
-            {/* مدال فرم */}
-            <CallModalForm
+            {/* <CallModalForm
               isOpen={formIsOpen}
               onClose={() => setFormIsOpen(false)}
-            />
+            /> */}
 
-            {/* دکمه دوم: View Projects */}
             <a
-              href="#projects"
-              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border border-(--border-color) bg-(--card-bg) px-4 py-3 text-medium font-bold font-serif  shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] 
-               active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              href="#project"
+              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] px-4 py-3 text-medium font-bold font-serif shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
-              <span>Projects</span>
-              <ArrowUpRight className="size-3.5 sm:size-4 shrink-0 " />
+              <span>{t("hero.projects")}</span>
+              <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
             </a>
 
-            {/* دکمه سوم: Download CV */}
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border  bg-(--card-bg) px-4 py-3 text-medium font-bold font-serif  shadow-md transition-all duration-200 hover:-translate-y-0.5  hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border bg-[var(--card-bg)] px-4 py-3 text-medium font-bold font-serif shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
-              <span>CV</span>
+              <span>{t("hero.cv")}</span>
               <Download className="size-3.5 sm:size-4 shrink-0" />
             </a>
           </div>
 
+          {/* Tech Stack Preview */}
           <div className="mt-8 flex flex-wrap items-center gap-4 opacity-75">
             <span className="font-semibold text-[10px] tracking-[0.25em] uppercase">
-              Trusted by
+              {t("hero.trustedBy")}
             </span>
             <span className="h-px w-10 bg-[#3f4e3c] opacity-60" />
 
@@ -103,35 +102,32 @@ const Hero = () => {
               <img
                 src="/typescript-original.svg"
                 alt="TS Icon"
-                className="h-[26px] w-[26px] hover:scale-125 "
+                className="h-[26px] w-[26px] hover:scale-125"
               />
               <img
                 src="/nodejs-original.svg"
                 alt="NodeJS Icon"
-                className="h-[26px] w-[26px] hover:scale-125 "
+                className="h-[26px] w-[26px] hover:scale-125"
               />
             </div>
           </div>
         </div>
 
-        {/* --- right section --- */}
+        {/* Hero Visual Image Section */}
         <div className="relative w-full min-h-[620px] lg:min-h-[720px]">
-          {/* اسم بزرگ پشت عکس */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-max -translate-x-[42%] -translate-y-1/2 whitespace-nowrap font-serif font-bold leading-[0.82] tracking-tight text-[var(--sec-highlight)]"
           >
-            <span className="block pr-49 text-[clamp(6rem,12vw,10rem)]">
-              Pegah
+            <span className="block font-serif text-6xl font-bold leading-tight sm:text-7xl lg:text-8xl">
+              {t("hero.rolePart1")}
             </span>
-            <span className="block text-[clamp(6rem,12vw,10rem)] pl-7">
-              Ashrafi
+            <span className="block font-serif text-6xl font-bold leading-tight sm:text-7xl lg:text-8xl ps-7">
+              {t("hero.rolePart2")}
             </span>
           </div>
 
-          {/* کانتینر عکس به همراه آیکن‌های متصل به آن */}
           <div className="absolute left-1/2 top-1/2 z-20 w-[min(340px,72vw)] -translate-x-1/2 -translate-y-1/2">
-            {/* فریم عکس */}
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3rem] border-[6px] border-[var(--sec-card)] shadow-xl opacity-80">
               <Image
                 src="/herogirl.jpg"
@@ -143,7 +139,8 @@ const Hero = () => {
               />
             </div>
 
-            <div className="absolute -left-8 top-8 z-30 grid size-12 place-items-center rounded-2xl border  bg-[var(--sec-card)]/40 (--sec-card)]/40  shadow-lg animate-float">
+            {/* Floating Icon Left */}
+            <div className="absolute -left-8 top-8 z-30 grid size-12 place-items-center rounded-2xl border bg-[var(--sec-card)]/40 shadow-lg animate-float">
               <div className="text-[var(--sec-highlight)]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -164,8 +161,8 @@ const Hero = () => {
               </div>
             </div>
 
-            {/* آیکن راکت - متصل به لبه پایین-راست عکس */}
-            <div className="absolute -right-5 bottom-12 z-30 grid size-12 place-items-center rounded-2xl border  bg-[var(--sec-card)]/40 shadow-lg animate-float">
+            {/* Floating Icon Right */}
+            <div className="absolute -right-5 bottom-12 z-30 grid size-12 place-items-center rounded-2xl border bg-[var(--sec-card)]/40 shadow-lg animate-float">
               <div className="text-[var(--sec-highlight)]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

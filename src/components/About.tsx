@@ -1,6 +1,8 @@
 "use client";
+
 import dynamic from "next/dynamic";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/provider/LanguageProvider";
 
 const GitHubCalendarDynamic = dynamic(
   () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
@@ -13,123 +15,104 @@ const GitHubCalendarDynamic = dynamic(
 );
 
 const About = () => {
+  const { t, isRtl } = useLanguage();
   const [mounted, setMounted] = useState(false);
+  const calRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-  const calRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (mounted && calRef.current) {
-      calRef.current.scrollLeft = calRef.current.scrollWidth;
+      calRef.current.scrollLeft = isRtl ? 0 : calRef.current.scrollWidth;
     }
-  }, [mounted]);
+  }, [mounted, isRtl]);
 
   return (
     <section
       id="About"
+      dir={isRtl ? "rtl" : "ltr"}
       className="section-cream w-full py-16 transition-colors duration-300 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
+        {/* عنوان بخش */}
         <div className="mb-8 flex items-center gap-3">
-          <span className="h-px w-8 sm:w-12 bg-[var(--sec-highlight)] " />
-          <span className="mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
-            About Me
-          </span>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-2 font-serif ">
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] text-[var(--sec-textcard)] p-6 shadow-lg transition-transform duration-300 hover:-translate-y-1">
-            <h2 className="mb-4 text-2xl font-bold tracking-tight ">
-              About Me
+          <span className="h-px w-8 bg-[var(--sec-highlight)] sm:w-12" />
+          <div>
+            <h2 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+              {t("about.heading")}
             </h2>
-            <div className="space-y-3 text-sm leading-relaxed  sm:text-base">
-              <p>
-                I&apos;m a Front-End Developer with a background in Electronics
-                Engineering and a strong passion for technology,
-                problem-solving, and continuous learning.
-              </p>
-              <p>
-                My engineering background has shaped the way I approach
-                challenges. It has strengthened my analytical and critical
-                thinking skills, taught me to pay attention to detail, and
-                helped me develop a structured approach to identifying problems,
-                evaluating different solutions, and making thoughtful decisions.
-              </p>
-              <p>
-                I enjoy turning ideas into functional, responsive, and engaging
-                web applications. Working with technologies like React, Next.js,
-                TypeScript, and Tailwind CSS allows me to combine logical
-                thinking with creativity to build intuitive user interfaces and
-                meaningful digital experiences.
-              </p>
-              <p>
-                I value clean, maintainable code, continuous improvement, and
-                staying curious about emerging technologies. I believe that
-                becoming a great developer is an ongoing journey that requires
-                curiosity, adaptability, critical thinking, and a genuine
-                commitment to learning.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
-                Problem Solver
-              </h3>
-              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
-                I approach complex challenges with analytical thinking and turn
-                them into practical, well-structured solutions.
-              </p>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
-                Clean Code Advocate
-              </h3>
-              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
-                I focus on writing clean, reusable, and maintainable code while
-                following modern development practices.
-              </p>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
-                Continuous Learner
-              </h3>
-              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
-                I&apos;m always exploring new technologies, improving my skills,
-                and adapting to the evolving world of web development.
-              </p>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
-                User-Focused
-              </h3>
-              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
-                I strive to create intuitive, responsive, and accessible
-                interfaces that deliver meaningful user experiences.
-              </p>
-            </div>
+            <p className="mt-2 text-sm text-[var(--sec-textcard)] sm:text-base">
+              {t("about.subtitle")}
+            </p>
           </div>
         </div>
 
-        <div
-          ref={calRef}
-          className="mt-14 pt-6 
-  w-full overflow-x-auto rounded-2xl  p-5 shadow-lg backdrop-blur sm:p-6"
-        >
+        <div className="grid gap-6 font-serif lg:grid-cols-2">
+          {/* معرفی */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 text-[var(--sec-textcard)] shadow-lg transition-transform duration-300 hover:-translate-y-1">
+            <h3 className="mb-4 text-2xl font-bold tracking-tight">
+              {t("about.heading")}
+            </h3>
+
+            <p className="text-sm leading-relaxed sm:text-base">
+              {t("about.bio")}
+            </p>
+          </div>
+
+          {/* کارت‌های ویژگی */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <article className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold">
+                {t("about.cards.problemSolverTitle")}
+              </h3>
+              <p className="text-xs leading-5 sm:text-sm">
+                {t("about.cards.problemSolverDesc")}
+              </p>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold">
+                {t("about.cards.cleanCodeTitle")}
+              </h3>
+              <p className="text-xs leading-5 sm:text-sm">
+                {t("about.cards.cleanCodeDesc")}
+              </p>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold">
+                {t("about.cards.learnerTitle")}
+              </h3>
+              <p className="text-xs leading-5 sm:text-sm">
+                {t("about.cards.learnerDesc")}
+              </p>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold">
+                {t("about.cards.userFocusedTitle")}
+              </h3>
+              <p className="text-xs leading-5 sm:text-sm">
+                {t("about.cards.userFocusedDesc")}
+              </p>
+            </article>
+          </div>
+        </div>
+
+        {/* تقویم مشارکت‌های گیت‌هاب */}
+        <div className="mt-14 w-full rounded-2xl p-5 pt-6 shadow-lg backdrop-blur sm:p-6">
           <h2 className="mb-4 font-serif text-3xl font-bold tracking-tight text-[var(--sec-highlight)] sm:text-4xl">
-            GitHub Contributions
+            {t("about.contributions")}
           </h2>
+
           <div
+            ref={calRef}
             dir="rtl"
-            className="w-full flex justify-center overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] text-[var(--sec-textcard)] p-5 shadow-lg backdrop-blur sm:p-6"
+            className="w-full overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-lg backdrop-blur sm:p-6"
           >
-            <div dir="ltr" className="inline-block min-w-max">
+            <div dir="ltr" className="flex w-max min-w-full justify-center">
               {mounted ? (
                 <GitHubCalendarDynamic
                   username="pegahashrafi"

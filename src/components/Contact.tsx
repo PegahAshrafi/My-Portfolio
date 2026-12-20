@@ -1,8 +1,12 @@
 "use client";
-import { ArrowUpRight, Calendar, Mail } from "lucide-react";
+
 import React from "react";
+import { ArrowUpRight, Calendar, Mail } from "lucide-react";
+import { useLanguage } from "@/provider/LanguageProvider";
 
 const Contact = () => {
+  const { t, isRtl } = useLanguage();
+
   const myEmail = "pegahashrafi081@gmail.com";
   const whatsappNumber = "989197178203";
   const bookingLink = "https://calendly.com/your-username";
@@ -10,14 +14,14 @@ const Contact = () => {
   const channels = [
     {
       id: "01",
-      name: "EMAIL",
+      name: t("contact.channels.email"),
       icon: <Mail className="h-4 w-4 text-[var(--sec-highlight)]" />,
       href: `mailto:${myEmail}?subject=Project%20Inquiry`,
       isExternal: false,
     },
     {
       id: "02",
-      name: "WHATSAPP",
+      name: t("contact.channels.whatsapp"),
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -40,14 +44,14 @@ const Contact = () => {
     },
     {
       id: "03",
-      name: "BOOK A CALL",
+      name: t("contact.channels.bookCall"),
       icon: <Calendar className="h-4 w-4 text-[var(--sec-highlight)]" />,
       href: bookingLink,
       isExternal: true,
     },
     {
       id: "04",
-      name: "LINKEDIN",
+      name: t("contact.channels.linkedin"),
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -75,40 +79,40 @@ const Contact = () => {
   return (
     <section
       id="Contact"
+      dir={isRtl ? "rtl" : "ltr"}
       className="section-burgundy w-full py-16 transition-colors duration-300 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
         {/* عنوان سکشن */}
         <div className="mb-6 flex items-center gap-3">
-          <span className="h-px w-8 bg-[var(--sec-highlight)] opacity-60 sm:w-12" />
-          <span className="font-serif text-sm font-semibold uppercase tracking-wider text-[var(--sec-highlight)] sm:text-base">
-            Contact
-          </span>
+          <span className="h-px w-8 bg-[var(--sec-muted)] opacity-60 sm:w-12" />
+          <h2 className="mb-4 font-serif text-3xl font-bold tracking-tight text-[var(--sec-muted)] sm:text-4xl">
+            {t("contact.sectionTitle")}
+          </h2>
         </div>
 
         {/* تیتر اصلی */}
         <h2 className="mb-6 font-serif text-4xl font-extrabold leading-tight tracking-tight text-[var(--sec-text)] sm:text-5xl">
-          Let’s build <br />
-          something useful
+          {t("contact.headingLine1")} <br />
+          {t("contact.headingLine2")}
         </h2>
 
         {/* توضیحات */}
         <p className="mb-10 max-w-2xl text-base leading-relaxed text-[var(--sec-muted)] sm:text-lg">
-          Share what you’re working on and I’ll get back to you within a day.
-          Prefer chat? Reach me directly.
+          {t("contact.description")}
         </p>
 
-        {/* کارت وضعیت در دسترس بودن (Live Availability) */}
+        {/* کارت وضعیت در دسترس بودن */}
         <div className="relative mb-12 overflow-hidden rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 backdrop-blur-sm transition-all duration-300">
-          {/* خط عمودی سبز سدری */}
-          <div className="absolute bottom-6 left-0 top-6 w-1 rounded-r bg-[#c8d3c1]" />
+          {/* خط عمودی هماهنگ با RTL/LTR */}
+          <div className="absolute bottom-6 top-6 start-0 w-1 rounded-e bg-[#c8d3c1]" />
 
           <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-wider text-[var(--sec-muted)]">
             <span className="font-semibold text-[var(--sec-highlight)]">
               01
             </span>
             <span>·</span>
-            <span>LIVE AVAILABILITY</span>
+            <span>{t("contact.liveStatusTitle")}</span>
           </div>
 
           <div className="mb-2 flex items-center gap-2">
@@ -117,11 +121,11 @@ const Contact = () => {
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#c8d3c1]" />
             </span>
             <span className="text-lg font-bold text-[var(--sec-text)]">
-              Available for work
+              {t("contact.availableTitle")}
             </span>
           </div>
-          <p className="pl-4.5 text-sm text-[var(--sec-muted)]">
-            Currently accepting new projects and collaborations.
+          <p className="ps-4.5 text-sm text-[var(--sec-muted)]">
+            {t("contact.availableSubtitle")}
           </p>
         </div>
 
@@ -132,7 +136,7 @@ const Contact = () => {
               04
             </span>
             <span>·</span>
-            <span>DIRECT CHANNELS</span>
+            <span>{t("contact.directChannelsTitle")}</span>
           </div>
 
           <div className="divide-y divide-[var(--sec-border)] border-b border-t border-[var(--sec-border)]">
@@ -154,7 +158,13 @@ const Contact = () => {
                   </span>
                 </div>
 
-                <ArrowUpRight className="h-4 w-4 text-[var(--sec-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--sec-text)]" />
+                <ArrowUpRight
+                  className={`h-4 w-4 text-[var(--sec-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-[var(--sec-text)] ${
+                    isRtl
+                      ? "group-hover:-translate-x-0.5 -scale-x-100"
+                      : "group-hover:translate-x-0.5"
+                  }`}
+                />
               </a>
             ))}
           </div>

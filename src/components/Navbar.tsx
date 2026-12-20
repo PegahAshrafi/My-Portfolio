@@ -11,18 +11,18 @@ interface Nav {
 }
 
 const navItems: Nav[] = [
-  { name: "Home", key: "nav.Home", href: "#HERO" },
+  { name: "Home", key: "nav.home", href: "#HERO" },
   { name: "about", key: "nav.about", href: "#About" },
-  { name: "Projects", key: "nav.Projects", href: "#project" },
+  { name: "Projects", key: "nav.projects", href: "#project" },
   {
     name: "Work Experience",
-    key: "nav.Work Experience",
+    key: "nav.workExperience",
     href: "#Work Experience",
   },
-  { name: "skills", key: "nav.skill", href: "#skill" },
+  { name: "skills", key: "nav.skills", href: "#skill" },
   {
     name: "Certifications",
-    key: "nav.Certifications",
+    key: "nav.certifications",
     href: "#Certifications",
   },
   { name: "contact", key: "nav.contact", href: "#Contact" },
@@ -35,7 +35,7 @@ const Navbar = () => {
 
   return (
     <header className="fixed top-0 left-0 z-50 flex w-full flex-col items-center px-4 pt-6">
-      <nav className="w- Navbar flex items-center justify-between gap-6 rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/85 px-4 py-2.5 shadow-md backdrop-blur-md transition-colors duration-300 md:gap-10">
+      <nav className=" Navbar flex items-center justify-between gap-6 rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/85 px-4 py-2.5 shadow-md backdrop-blur-md transition-colors duration-300 md:gap-10">
         {/* Profile / Brand Info */}
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] text-xl font-serif font-bold  shadow-inner">
@@ -47,7 +47,7 @@ const Navbar = () => {
               {t("nav.name")}
             </span>
             <span className="text-[10px] font-medium tracking-wider opacity-75 text-[var(--nav-text)] uppercase">
-              Frontend Developer
+              {t("nav.role")}
             </span>
           </div>
         </div>
@@ -69,7 +69,6 @@ const Navbar = () => {
               >
                 {t(item.key)}
 
-                {/* خط زیرین هاور به رنگ زرشکی */}
                 <span
                   className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[var(--nav-hover-line)] origin-center transition-transform duration-300 ease-out ${
                     isActive
@@ -81,14 +80,10 @@ const Navbar = () => {
             );
           })}
         </div>
-
-        {/* theme & lang & controls */}
         <div className="flex items-center gap-2 ">
           <ThemeToggle />
-
-          {/* انتخاب زبان */}
           <select
-            className="flex h-9 items-center rounded-full border border-[var(--nav-border-card)] font-bold  px-2.5 py- text-xs sm:text-sm bg-[var(--nav-active-bg)] text-[var(--nav-active-text)]  transition-colors cursor-pointer focus:outline-none"
+            className="flex h-9 items-center rounded-full border border-[var(--nav-border-card)] font-bold  px-2.5 py-1 text-xs sm:text-sm bg-[var(--nav-active-bg)] text-[var(--nav-active-text)]  transition-colors cursor-pointer focus:outline-none"
             name="language"
             id="language"
             value={language}
@@ -97,8 +92,6 @@ const Navbar = () => {
             <option value="en">English</option>
             <option value="fa">فارسی</option>
           </select>
-
-          {/* GitHub link */}
           <a
             href="https://github.com/pegahashrafi081-cyber"
             target="_blank"
@@ -123,8 +116,6 @@ const Navbar = () => {
               <path d="M9 18c-4.51 2-5-2-7-2"></path>
             </svg>
           </a>
-
-          {/* منوی همبرگری موبایل */}
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
@@ -135,8 +126,6 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
-
-      {/* منوی بازشونده موبایل */}
       {isOpen && (
         <div className="Navbar mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/95 p-3 shadow-xl backdrop-blur-md md:hidden">
           {navItems.map((item) => {

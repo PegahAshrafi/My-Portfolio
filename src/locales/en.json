@@ -1,26 +1,117 @@
 {
   "nav": {
-    "work": "Work",
-    "Work Experience": "Work Experience",
+    "home": "Home",
     "about": "About",
-    "Certifications": "Certifications",
+    "projects": "Projects",
+    "workExperience": "Work Experience",
+    "skills": "Skills",
+    "certifications": "Certifications",
     "contact": "Contact",
     "resume": "Download Resume",
     "language": "English",
     "name": "Pegah Ashrafi",
-    "Home": "Home",
-    "Projects": "Projects",
-    "skill":"skill"
+    "role": "Frontend Developer"
   },
   "hero": {
-    "hello": "Hello, I'm",
-    "name": "Pegah Ashrafi",
-    "title": "Frontend Developer",
-    "description": "I build modern and responsive web applications.",
-    "hireMe": "Hire Me"
+    "status": "Available for work",
+    "firstName": "Pegah",
+    "lastName": "Ashrafi",
+    "description": "I specialize in building modern, responsive, and interactive web applications using React, Next.js, and TypeScript. With an engineering background and a passion for technology, I turn ideas into functional and engaging digital experiences.",
+    "bookCall": "Book a call",
+    "projects": "Projects",
+    "cv": "CV",
+    "trustedBy": "Trusted by",
+    "rolePart1": "Frontend",
+    "rolePart2": "Developer"
   },
   "about": {
     "heading": "About Me",
-    "body": "I'm a frontend developer with a passion for clean code."
+    "subtitle": "My journey in tech",
+    "bio": "I am a frontend developer passionate about analytical problem-solving, modular code, and crafting polished user interfaces.",
+    "cards": {
+      "problemSolverTitle": "Problem Solver",
+      "problemSolverDesc": "I approach complex challenges with analytical thinking and turn requirements into functional solutions.",
+      "cleanCodeTitle": "Clean Code Advocate",
+      "cleanCodeDesc": "I focus on writing clean, reusable, and maintainable code following modern best practices.",
+      "learnerTitle": "Continuous Learner",
+      "learnerDesc": "I'm always exploring new technologies, refining my skills, and adapting to industry standards.",
+      "userFocusedTitle": "User-Focused",
+      "userFocusedDesc": "I strive to create intuitive, responsive, and accessible experiences for end users."
+    },
+    "contributions": "GitHub Contributions"
+  },
+  "work": {
+    "projects": {
+      "sectionTitle": "My Projects",
+      "viewAll": "View all projects",
+      "viewLess": "View less",
+      "demo": "Demo",
+      "github": "GitHub",
+      "viewGithub": "View More",
+      "items": {
+        "project-1": {
+          "title": "Instant Mart",
+          "description": "A grocery shopping and delivery application that allows users to browse products, manage their shopping cart, place orders, and manage delivery addresses. The application includes a structured checkout flow and location-based address management. It is built with React and TypeScript, using Axios for API communication, TanStack Query for server-state management, Zustand for global state management, and React Hook Form for form handling."
+        },
+        "project-2": {
+          "title": "QuickEMS (Employee Management)",
+          "description": "A full-stack Employee Management System built with Next.js, TypeScript, and Tailwind CSS. It features role-based access for Admin and Employee users, secure authentication, employee management, attendance tracking, leave management, and payroll functionality, including salary calculations and payslip generation. Powered by Next.js API routes and Cloudflare D1 serverless SQL database."
+        },
+        "project-3": {
+          "title": "Quick Resume",
+          "description": "A Resume Builder application built with React, TypeScript, and Vite. It provides a simple and user-friendly interface for creating and organizing professional resumes. Users can enter their personal information, work experience, education, and skills to build their resumes in an organized format."
+        },
+        "project-4": {
+          "title": "UI/UX Concept",
+          "description": "A modern user interface design exploration and interactive prototyping using Figma."
+        },
+        "project-5": {
+          "title": "Automation Service",
+          "description": "Backend API automation service built with Node.js to streamline operational workflows."
+        }
+      }
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "electronics": {
+      "title": "Electronics Engineering & Embedded Systems Experience",
+      "period": "December 2020 – March 2026",
+      "point1": "Designed electronic circuits and PCB layouts using Altium Designer.",
+      "point2": "Developed embedded software and low-level programming for ARM microcontrollers.",
+      "point3": "Worked with low-level programming concepts, hardware-software interaction, and microcontroller-based systems.",
+      "point4": "Applied debugging, troubleshooting, and systematic testing techniques to identify and resolve technical issues.",
+      "point5": "Developed strong critical thinking, analytical reasoning, and problem-solving skills through engineering projects and technical challenges.",
+      "skillsLabel": "Relevant Skills:",
+      "skills": "C Programming, ARM Microcontrollers, Embedded Systems, Altium Designer, Debugging, Critical Thinking, Analytical Thinking, Problem-Solving."
+    },
+    "frontend": {
+      "title": "Front-End Developer",
+      "period": "CodeCoterie | March 2026 – Present",
+      "point1": "Developed and optimized cross-browser compatible front-end applications using React.js, Next.js, and Tailwind CSS, improving load speed.",
+      "point2": "Designed and implemented reusable UI components with Redux and Zustand, enhancing UI consistency and reducing development time.",
+      "point3": "Collaborated with UI/UX designers and backend developers to implement mobile-first, responsive interfaces, improving user experience and increasing user engagement.",
+      "focusLabel": "Key Focus:",
+      "focus": "Next.js, React, Zustand, Tailwind CSS, Responsive Design & Performance Optimization."
+    }
+  },
+  "skills": {
+    "title": "Skills"
+  },
+  "contact": {
+    "sectionTitle": "Contact",
+    "headingLine1": "Let’s build",
+    "headingLine2": "something useful",
+    "description": "Share what you’re working on and I’ll get back to you within a day. Prefer chat? Reach me directly.",
+    "liveStatusTitle": "LIVE AVAILABILITY",
+    "availableTitle": "Available for work",
+    "availableSubtitle": "Currently accepting new projects and collaborations.",
+    "directChannelsTitle": "DIRECT CHANNELS",
+    "channels": {
+      "email": "EMAIL",
+      "whatsapp": "WHATSAPP",
+      "bookCall": "BOOK A CALL",
+      "linkedin": "LINKEDIN"
+    }
   }
 }
