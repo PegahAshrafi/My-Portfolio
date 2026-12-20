@@ -111,16 +111,16 @@ const Skills = () => {
       className="section-burgundy w-full py-16 transition-colors duration-300 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
-        {/* عنوان بخش مهارت‌ها */}
+    
         <div className="mb-12 flex items-center gap-3">
-          <span className="h-px w-8 bg-[var(--sec-muted)] opacity-60 sm:w-12" />
-          <h2 className="font-serif text-sm uppercase tracking-wider text-[var(--sec-muted)] sm:text-base">
+          <span className="h-px w-8 sm:w-12 bg-[var(--sec-muted)] opacity-60" />
+          <h2 className="mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4x text-[var(--sec-muted)]">
             Skills
           </h2>
         </div>
 
-        {/* گرید پوشه‌های مهارت */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 ">
           {skillFolders.map((category) => (
             <FolderCard key={category.title} category={category} />
           ))}

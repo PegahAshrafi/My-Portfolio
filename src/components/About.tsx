@@ -22,7 +22,6 @@ const About = () => {
 
   useEffect(() => {
     if (mounted && calRef.current) {
-      // اسکرول کامل به سمت راست
       calRef.current.scrollLeft = calRef.current.scrollWidth;
     }
   }, [mounted]);
@@ -33,22 +32,19 @@ const About = () => {
       className="section-cream w-full py-16 transition-colors duration-300 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
-        {/* هدر بخش Experience */}
         <div className="mb-8 flex items-center gap-3">
           <span className="h-px w-8 sm:w-12 bg-[var(--sec-highlight)] " />
-          <span className="font-serif mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4x text-[var(--sec-highlight)] l">
+          <span className="mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
             About Me
           </span>
         </div>
 
-        {/* محتوای متنی و کارت‌ها */}
-        <div className="grid gap-6 lg:grid-cols-2 font-serif">
-          {/* ستون چپ: کارت بزرگ About Me */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 text-[#f9f6f1] shadow-lg transition-transform duration-300 hover:-translate-y-1">
-            <h2 className="mb-4 text-2xl font-bold tracking-tight text-[#f9f6f1]">
+        <div className="grid gap-6 lg:grid-cols-2 font-serif ">
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] text-[var(--sec-textcard)] p-6 shadow-lg transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="mb-4 text-2xl font-bold tracking-tight ">
               About Me
             </h2>
-            <div className="space-y-3 text-sm leading-relaxed text-[#ecdec1] sm:text-base">
+            <div className="space-y-3 text-sm leading-relaxed  sm:text-base">
               <p>
                 I&apos;m a Front-End Developer with a background in Electronics
                 Engineering and a strong passion for technology,
@@ -78,43 +74,42 @@ const About = () => {
             </div>
           </div>
 
-          {/* ستون راست: کارت‌های ویژگی‌های کلیدی */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[#f9f6f1] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[#f9f6f1]">
+            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
                 Problem Solver
               </h3>
-              <p className="text-xs leading-5 text-[#ecdec1] sm:text-sm">
+              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
                 I approach complex challenges with analytical thinking and turn
                 them into practical, well-structured solutions.
               </p>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[#f9f6f1] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[#f9f6f1]">
+            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
                 Clean Code Advocate
               </h3>
-              <p className="text-xs leading-5 text-[#ecdec1] sm:text-sm">
+              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
                 I focus on writing clean, reusable, and maintainable code while
                 following modern development practices.
               </p>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[#f9f6f1] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[#f9f6f1]">
+            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
                 Continuous Learner
               </h3>
-              <p className="text-xs leading-5 text-[#ecdec1] sm:text-sm">
+              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
                 I&apos;m always exploring new technologies, improving my skills,
                 and adapting to the evolving world of web development.
               </p>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[#f9f6f1] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
-              <h3 className="mb-2 text-lg font-bold text-[#f9f6f1]">
+            <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
+              <h3 className="mb-2 text-lg font-bold text-[var(--sec-textcard)]">
                 User-Focused
               </h3>
-              <p className="text-xs leading-5 text-[#ecdec1] sm:text-sm">
+              <p className="text-xs leading-5 text-[var(--sec-textcard)] sm:text-sm">
                 I strive to create intuitive, responsive, and accessible
                 interfaces that deliver meaningful user experiences.
               </p>
@@ -122,9 +117,9 @@ const About = () => {
           </div>
         </div>
 
-        {/* بخش تقویم گیت‌هاب */}
         <div
-          className="mt-14 pt-6 ref={calRef}
+          ref={calRef}
+          className="mt-14 pt-6 
   w-full overflow-x-auto rounded-2xl  p-5 shadow-lg backdrop-blur sm:p-6"
         >
           <h2 className="mb-4 font-serif text-3xl font-bold tracking-tight text-[var(--sec-highlight)] sm:text-4xl">
@@ -132,9 +127,8 @@ const About = () => {
           </h2>
           <div
             dir="rtl"
-            className="w-full overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 shadow-lg backdrop-blur sm:p-6"
+            className="w-full flex justify-center overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] text-[var(--sec-textcard)] p-5 shadow-lg backdrop-blur sm:p-6"
           >
-            
             <div dir="ltr" className="inline-block min-w-max">
               {mounted ? (
                 <GitHubCalendarDynamic

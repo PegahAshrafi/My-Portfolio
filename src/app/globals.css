@@ -1,39 +1,29 @@
 @import "tailwindcss";
 
-/* @theme{
-  --color-bg-ligh:#5b0f18;
-} */
-/* بخش کرم */
 .section-cream {
   --sec-bg: #e7d3a7;
   --sec-text: #3d0a11;
-  --sec-card: #3f4e3c;
+  --sec-textcard:#e2c689;
+  --sec-card: #5b0f18;
   --sec-border: #ed8997;
   --sec-highlight: #5b0f18;
+  
 
   background-color: var(--sec-bg);
   color: var(--sec-text);
 }
-/* حالت دارک مود برای بخش کرم */
 .dark .section-cream {
-  --sec-bg: #141414;
-  --sec-text: #f3f4f6;
-  --sec-muted: #9ca3af;
-  --sec-card: #1f1f1f;
-  --sec-border: #3f4e3c;
-}
-.dark .section-cream {
-  --sec-bg: #171516;
-  --sec-text: #f9f6f1;
-  --sec-card: #242021;
+  --sec-bg: #220509;
+  --sec-text: #e2c689;
+  --sec-card: #5b0f18;
   --sec-border: #3f4e3c;
   --sec-highlight: #ed8997;
 }
 .Navbar {
   --nav-bg: #f2eada;
   --nav-text: #5b0f18;
-  --nav-card: #c8d3c1; /* کم‌رنگ، شفاف و مات */
-  --nav-border-card: #b2c0aa; /* بوردر ملایم */
+  --nav-card: #c8d3c1; 
+  --nav-border-card: #b2c0aa; 
   --nav-hover-line: #5b0f18;
   --nav-active-bg: #5b0f18;
   --nav-active-text: #c8d3c1;
@@ -41,7 +31,7 @@
 .dark .Navbar {
   --nav-bg: #0f1011;
   --nav-text: #f9f6f1;
-  --nav-card: #273026; /* سدری تیره و مات برای دارک‌مود */
+  --nav-card: #273026; 
   --nav-border-card: #3f4e3c;
   --nav-hover-line: #c44758;
   --nav-active-bg: #f2eada;
@@ -52,10 +42,10 @@
 .section-burgundy {
   --sec-bg: #5B0F18;
   --sec-text: #FBF7F8;
-  --sec-muted: #3f4e3c;
+  --sec-muted: #e7d3a7;
   --sec-card: #5B0F18;
   --sec-border: #3f4e3c;
-  --sec-highlight: #ecdec1; /* کرم ملایم پالت */
+  --sec-highlight: #ecdec1; 
   --sec-btn-bg: #e7d3a7;
   --sec-btn-text: #5B0F18;
 

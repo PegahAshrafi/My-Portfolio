@@ -43,23 +43,27 @@ const CertificateItem: Certificate[] = [
   },
  
 ];
+
+
 const Certifications = () => {
   return (
     <section
       id="Certifications"
-      className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:px-8 lg:py-16"
+      className="w-full bg-burgundy-base py-12 transition-colors duration-300 lg:py-20 dark:bg-burgundy-deep"
     >
-      <div className="container mx-auto px-4 sm:px-6 ">
-        <div className="flex flex-col justify-between sm:flex-row sm:items-center gap-4 mb-6">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="h-px w-8 sm:w-12 bg-orange-600" />
-            <span className="font-serif text-sm uppercase tracking-wider text-orange-600 sm:text-base">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
+        {/* هدر بخش و دکمه مشاهده همه */}
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-rose-accent sm:w-12 dark:bg-rose-accent" />
+            <span className="font-serif text-sm uppercase tracking-wider text-cream-light sm:text-base dark:text-rose-accent">
               Certificates
             </span>
           </div>
+
           <a
-            href=""
-            className=" inline-flex items-center justify-center gap-2 border border-gray-300 hover:border-gray-400 rounded-2xl px-4 py-2 text-sm font-medium transition"
+            href="#"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-cream-soft/30 px-4 py-2 text-sm font-medium text-cream-light transition-all duration-200 hover:border-cream-soft hover:bg-cream-soft/10 dark:border-sage-base dark:hover:bg-dark-card"
           >
             View All Certificates
             <svg
@@ -80,35 +84,43 @@ const Certifications = () => {
             </svg>
           </a>
         </div>
-        {/* certificate card */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {CertificateItem.map((value: Certificate, id: number) => (
+
+        {/* کارت‌های مدارک */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {CertificateItem.map((value: Certificate) => (
             <div
               key={value.id}
-              className="flex flex-col justify-between border border-gray-300 rounded-3xl p-4 bg-white shadow-sm hover:shadow-2xl transition-shadow"
+              className="flex flex-col justify-between rounded-3xl border border-cream-soft/40 bg-cream-soft p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-sage-base dark:bg-dark-card"
             >
-              <div className="w-full h-48 bg-gray-50 rounded-2xl mb-4 border border-gray-100 flex items-center justify-center overflow-hidden ">
+              {/* کادر تصویر مدرک */}
+              <div className="mb-4 flex h-48 w-full items-center justify-center overflow-hidden rounded-2xl border border-cream-base/50 bg-cream-base/30 dark:border-sage-base/40 dark:bg-dark-bg/60">
                 <Image
                   src={value.Image}
                   alt={value.title}
                   width={400}
                   height={300}
-                  className=" rounded-3xl w-full h-full object-contain p-2 "
+                  className="h-full w-full rounded-2xl object-contain p-2"
                 />
               </div>
-              <div className="flex flex-col justify-between">
-                <h3 className=" font-semibold text-[12px] text-gray-900 mb-2">
-                  {value.title}
-                </h3>
-                <div className="text-gray-500 font-sans text-[10px] gap-2 ">
-                  <span>{value.academy}</span>
-                  <span>.</span>
-                  <span>{value.year}</span>
+
+              {/* جزئیات متنی و لینک */}
+              <div className="flex flex-1 flex-col justify-between">
+                <div>
+                  <h3 className="mb-1 text-sm font-bold text-burgundy-dark dark:text-cream-light">
+                    {value.title}
+                  </h3>
+                  <div className="mb-3 flex items-center gap-1.5 text-xs text-sage-base dark:text-cream-muted">
+                    <span>{value.academy}</span>
+                    <span>•</span>
+                    <span>{value.year}</span>
+                  </div>
                 </div>
 
                 <a
                   href={value.credentialUrl}
-                  className="flex gap-2 items-center"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy-base transition-colors hover:text-rose-hover dark:text-rose-accent dark:hover:text-cream-light"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -126,7 +138,7 @@ const Certifications = () => {
                     <path d="M15 3h6v6"></path>
                     <path d="M10 14 21 3"></path>
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  </svg>{" "}
+                  </svg>
                   Verify Certificate
                 </a>
               </div>

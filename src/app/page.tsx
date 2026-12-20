@@ -10,7 +10,7 @@ import WorkExp from "@/components/WorkExp";
 export default function Home() {
   return (
     <div>
-      <main className="bg-[#fcfaf7] ">
+      <main>
         <Navbar />
         <Hero />
         <Work />

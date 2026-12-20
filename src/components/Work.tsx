@@ -80,8 +80,8 @@ const Work = () => {
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
         <div className="mb-10 flex items-center gap-3 ">
-          <span className="h-px w-8 sm:w-12 bg-[var(--sec-muted)]   opacity-60" />
-          <span className="font-serif mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4x text-[var(--sec-muted)]">
+          <span className="h-px w-8 sm:w-12 bg-[var(--sec-muted)] opacity-60" />
+          <span className=" mb-4 font-serif text-3xl font-bold tracking-tight sm:text-4x text-[var(--sec-muted)]">
             My Projects
           </span>
         </div>
