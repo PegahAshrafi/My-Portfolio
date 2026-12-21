@@ -71,7 +71,7 @@ const Contact = () => {
           <circle cx="4" cy="4" r="2" />
         </svg>
       ),
-      href: "https://www.linkedin.com/",
+      href: "https://www.linkedin.com/in/pegah-ashrafi-565048456/",
       isExternal: true,
     },
   ];
@@ -128,8 +128,6 @@ const Contact = () => {
             {t("contact.availableSubtitle")}
           </p>
         </div>
-
-        {/* بخش کانال‌های ارتباط مستقیم */}
         <div>
           <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--sec-muted)]">
             <span className="font-semibold text-[var(--sec-highlight)]">

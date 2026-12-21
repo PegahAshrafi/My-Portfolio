@@ -1,8 +1,9 @@
 import { ThemeProvider } from "next-themes";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Tajawal, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/provider/LanguageProvider";
+import SWRegister from "@/components/SWRegister";
 
 // (body / sans)
 const tajawal = Tajawal({
@@ -18,10 +19,23 @@ const space_Grote = Space_Grotesk({
   variable: "--font-space-grotesk",
   display: "swap",
 });
-
+export const viewport: Viewport = {
+  themeColor: "#5b0f18",
+  width: "device-width",
+  initialScale: 1,
+};
 export const metadata: Metadata = {
-  title: "portfolio",
-  description: "My portfolio",
+  title: "Pegah Ashrafi — Portfolio",
+  description: "پورتفولیوی شخصی پگاه اشرفی",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Pegah",
+  },
+  // icons: {
+  //   apple: "/icon.png",
+  // },
 };
 
 export default function RootLayout({
@@ -34,11 +48,13 @@ export default function RootLayout({
       <body
         className={`${tajawal.variable} ${space_Grote.variable} font-sans antialiased`}
       >
+        <SWRegister />
         <LanguageProvider>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
             enableSystem
+            disableTransitionOnChange
           >
             {children}
           </ThemeProvider>

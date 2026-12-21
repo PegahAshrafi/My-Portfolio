@@ -71,7 +71,7 @@ export const Hero = () => {
             </a>
 
             <a
-              href="/resume.pdf"
+              href="/PegahAshrafi_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border bg-[var(--card-bg)] px-4 py-3 text-medium font-bold font-serif shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
@@ -139,7 +139,6 @@ export const Hero = () => {
               />
             </div>
 
-            {/* Floating Icon Left */}
             <div className="absolute -left-8 top-8 z-30 grid size-12 place-items-center rounded-2xl border bg-[var(--sec-card)]/40 shadow-lg animate-float">
               <div className="text-[var(--sec-highlight)]">
                 <svg

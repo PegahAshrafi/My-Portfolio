@@ -18,7 +18,7 @@ const About = () => {
   const { t, isRtl } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const calRef = useRef<HTMLDivElement>(null);
-
+  const [calendarAttempt, setCalendarAttempt] = useState(0);
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -28,7 +28,19 @@ const About = () => {
       calRef.current.scrollLeft = isRtl ? 0 : calRef.current.scrollWidth;
     }
   }, [mounted, isRtl]);
+useEffect(() => {
+  const retryCalendar = () => {
+    if (navigator.onLine) {
+      setCalendarAttempt((attempt) => attempt + 1);
+    }
+  };
 
+  window.addEventListener("online", retryCalendar);
+
+  return () => {
+    window.removeEventListener("online", retryCalendar);
+  };
+}, []);
   return (
     <section
       id="About"
@@ -101,7 +113,6 @@ const About = () => {
           </div>
         </div>
 
-        {/* تقویم مشارکت‌های گیت‌هاب */}
         <div className="mt-14 w-full rounded-2xl p-5 pt-6 shadow-lg backdrop-blur sm:p-6">
           <h2 className="mb-4 font-serif text-3xl font-bold tracking-tight text-[var(--sec-highlight)] sm:text-4xl">
             {t("about.contributions")}
@@ -115,6 +126,7 @@ const About = () => {
             <div dir="ltr" className="flex w-max min-w-full justify-center">
               {mounted ? (
                 <GitHubCalendarDynamic
+                  key={calendarAttempt}
                   username="pegahashrafi"
                   blockSize={12}
                   blockMargin={4}
