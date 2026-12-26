@@ -18,9 +18,16 @@ const About = () => {
   const { t, isRtl } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const calRef = useRef<HTMLDivElement>(null);
-  const [calendarAttempt, setCalendarAttempt] = useState(0);
+
+  // مدیریت اتصال و ری‌مانت تمیز تقویم
+  const [calendarKey, setCalendarKey] = useState(1);
+  const [isOnline, setIsOnline] = useState(true);
+
   useEffect(() => {
     setMounted(true);
+    if (typeof window !== "undefined") {
+      setIsOnline(navigator.onLine);
+    }
   }, []);
 
   useEffect(() => {
@@ -28,19 +35,41 @@ const About = () => {
       calRef.current.scrollLeft = isRtl ? 0 : calRef.current.scrollWidth;
     }
   }, [mounted, isRtl]);
-useEffect(() => {
-  const retryCalendar = () => {
-    if (navigator.onLine) {
-      setCalendarAttempt((attempt) => attempt + 1);
-    }
+
+  // مدیریت رویدادهای آنلاین و آفلاین
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      // ابتدا مقدار صفر می‌شود تا کامپوننت unmount شود، سپس با تاخیر ناچیز mount مجدد
+      setCalendarKey(0);
+      const timer = setTimeout(() => {
+        setCalendarKey(Date.now());
+      }, 50);
+      return () => clearTimeout(timer);
+    };
+
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
+  useEffect(() => {
+  const handleOnline = () => {
+    console.log(">>> Browser is ONLINE event triggered!");
+    // اینجا ببین استیت مربوط به رفرش تقویم چیست
   };
 
-  window.addEventListener("online", retryCalendar);
-
-  return () => {
-    window.removeEventListener("online", retryCalendar);
-  };
+  window.addEventListener("online", handleOnline);
+  return () => window.removeEventListener("online", handleOnline);
 }, []);
+
   return (
     <section
       id="About"
@@ -62,7 +91,6 @@ useEffect(() => {
         </div>
 
         <div className="grid gap-6 font-serif lg:grid-cols-2">
-          {/* معرفی */}
           <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 text-[var(--sec-textcard)] shadow-lg transition-transform duration-300 hover:-translate-y-1">
             <h3 className="mb-4 text-2xl font-bold tracking-tight">
               {t("about.heading")}
@@ -73,7 +101,6 @@ useEffect(() => {
             </p>
           </div>
 
-          {/* کارت‌های ویژگی */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <article className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sec-highlight)]">
               <h3 className="mb-2 text-lg font-bold">
@@ -124,14 +151,15 @@ useEffect(() => {
             className="w-full overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-lg backdrop-blur sm:p-6"
           >
             <div dir="ltr" className="flex w-max min-w-full justify-center">
-              {mounted ? (
-                <GitHubCalendarDynamic
-                  key={calendarAttempt}
-                  username="pegahashrafi"
-                  blockSize={12}
-                  blockMargin={4}
-                  fontSize={13}
-                />
+              {mounted && isOnline && calendarKey > 0 ? (
+                <div key={calendarKey}>
+                  <GitHubCalendarDynamic
+                    username="pegahashrafi"
+                    blockSize={12}
+                    blockMargin={4}
+                    fontSize={13}
+                  />
+                </div>
               ) : (
                 <div className="h-36 w-full min-w-[700px] animate-pulse rounded-lg bg-[var(--sec-bg)]/30" />
               )}

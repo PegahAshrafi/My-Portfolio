@@ -1,5 +1,4 @@
 "use client";
-
 import { Monitor, Paintbrush, Wrench } from "lucide-react";
 import FolderCard, { type SkillCategory } from "@/common/FolderCard";
 import { useLanguage } from "@/provider/LanguageProvider";
@@ -14,7 +13,7 @@ const skillFolders: SkillCategory[] = [
       },
       {
         name: "Next.js",
-        icon: "/next.js",
+        icon: "/next.svg",
       },
       {
         name: "CSS",
@@ -54,26 +53,26 @@ const skillFolders: SkillCategory[] = [
         name: "Figma",
         icon: "/figma-original.svg",
       },
-      {
-        name: "Responsive Design",
-        icon: "/responsive.svg",
-      },
+      // {
+      //   name: "Responsive Design",
+      //   icon: "/responsive.svg",
+      // },
       {
         name: "Accessibility",
         icon: "/accessibility-icon.svg",
       },
-      {
-        name: "Material UI",
-        icon: "/material-ui.svg",
-      },
+      // {
+      //   name: "Material UI",
+      //   icon: "/material-ui.svg",
+      // },
       {
         name: "shadcn/ui",
         icon: "/shadcnui.svg",
       },
-      {
-        name: "Framer Motion",
-        icon: "/framer-motion.svg",
-      },
+      // {
+      //   name: "Framer Motion",
+      //   icon: "/framer-motion.svg",
+      // },
     ],
   },
   {
@@ -94,7 +93,7 @@ const skillFolders: SkillCategory[] = [
       },
       {
         name: "Vite",
-        icon: "/vite-original.svg",
+        icon: "/vite.svg",
       },
       {
         name: "npm",

@@ -4,6 +4,7 @@ import { Tajawal, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/provider/LanguageProvider";
 import SWRegister from "@/components/SWRegister";
+import InstallPwa from "@/common/installPwa";
 
 // (body / sans)
 const tajawal = Tajawal({
@@ -57,6 +58,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             {children}
+            <InstallPwa/>
           </ThemeProvider>
         </LanguageProvider>
       </body>
