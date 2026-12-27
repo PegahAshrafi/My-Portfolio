@@ -13,9 +13,9 @@ export const Hero = () => {
       <div className="pointer-events-none absolute -bottom-24 -left-24 w-[4px] h-[420px] rounded-full border border-[var(--sec-border)]" />
       <div className="pointer-events-none absolute -bottom-10 left-10 w-[220px] h-[220px] rounded-full border border-[var(--sec-border)]" />
 
-      <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
-        <div className="pt-3">
-          <div className="flex items-center gap-3 font-mono text-xs">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center  px-6 lg:grid-cols-2 sm:grid-cols-1 ">
+        <div className="mt-25 sm:mt-30">
+          <div className="flex items-center gap-3 font-mono text-xs  ">
             <span className="relative flex size-3 items-center justify-center">
               <span className="absolute inline-flex size-3 animate-[pulse_0.8s_cubic-bezier(0.4,0,0.6,1)_infinite] rounded-full bg-emerald-400/40" />
               <span className="inline-flex size-2 rounded-full bg-emerald-500" />
@@ -25,7 +25,7 @@ export const Hero = () => {
             </span>
           </div>
 
-          <h1 className="mt-6 leading-[1.05] tracking-tight">
+          <h1 className="mt-3 leading-[1.05] tracking-tight">
             <span className="block font-serif text-7xl font-bold leading-tight sm:text-8xl">
               {t("hero.firstName")}
             </span>
@@ -39,11 +39,9 @@ export const Hero = () => {
           </p>
 
           <div className="mt-5 flex items-center gap-2 sm:gap-3">
-           
-
             <a
               href="#project"
-              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)] px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="group flex  items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)]  px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>{t("hero.projects")}</span>
               <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
@@ -53,14 +51,12 @@ export const Hero = () => {
               href="/PegahAshrafi_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)] px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="group flex  items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)]  px-6 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>{t("hero.cv")}</span>
               <Download className="size-3.5 sm:size-4 shrink-0" />
             </a>
           </div>
-
-          {/* Tech Stack Preview */}
           <div className="mt-8 flex flex-wrap items-center gap-4 opacity-75">
             <span className="font-semibold text-[10px] tracking-[0.25em] uppercase">
               {t("hero.trustedBy")}
@@ -91,17 +87,15 @@ export const Hero = () => {
             </div>
           </div>
         </div>
-
-        {/* Hero Visual Image Section */}
         <div className="relative w-full min-h-[620px] lg:min-h-[720px]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-max -translate-x-[42%] -translate-y-1/2 whitespace-nowrap font-serif font-bold leading-[0.82] tracking-tight text-[var(--sec-highlight)]"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-max -translate-x-[45%] -translate-y-1/2 whitespace-nowrap font-serif font-bold leading-[0.82] tracking-tight text-[var(--sec-highlight)]"
           >
-            <span className="block font-serif text-6xl font-bold leading-tight sm:text-7xl lg:text-8xl">
+            <span className="block   font-serif text-6xl font-bold leading-1 sm:text-7xl lg:text-8xl">
               {t("hero.rolePart1")}
             </span>
-            <span className="block font-serif text-6xl font-bold leading-tight sm:text-7xl lg:text-8xl ps-7">
+            <span className="block font-serif text-6xl font-bold leading-tight ps-28  ">
               {t("hero.rolePart2")}
             </span>
           </div>
@@ -110,7 +104,7 @@ export const Hero = () => {
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3rem] border-[6px] border-[var(--sec-card)] shadow-xl opacity-80">
               <Image
                 src="/herogirl.jpg"
-                alt="Pegah Ashrafi"
+                alt="Hero Image"
                 fill
                 priority
                 sizes="(max-width: 1024px) 72vw, 340px"
@@ -139,7 +133,6 @@ export const Hero = () => {
               </div>
             </div>
 
-            {/* Floating Icon Right */}
             <div className="absolute -right-5 bottom-12 z-30 grid size-12 place-items-center rounded-2xl border bg-[var(--sec-card)]/40 shadow-lg animate-float">
               <div className="text-[var(--sec-highlight)]">
                 <svg
