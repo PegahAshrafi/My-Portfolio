@@ -1,13 +1,9 @@
 "use client";
-import React, { useState } from "react";
 import { ArrowUpRight, Calendar, Download } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/provider/LanguageProvider";
-import CallModalForm from "@/common/CallModalForm";
-
 export const Hero = () => {
   const { t } = useLanguage();
-  const [formIsOpen, setFormIsOpen] = useState(false);
 
   return (
     <section
@@ -18,8 +14,7 @@ export const Hero = () => {
       <div className="pointer-events-none absolute -bottom-10 left-10 w-[220px] h-[220px] rounded-full border border-[var(--sec-border)]" />
 
       <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
-        <div>
-          {/* Status Badge */}
+        <div className="pt-3">
           <div className="flex items-center gap-3 font-mono text-xs">
             <span className="relative flex size-3 items-center justify-center">
               <span className="absolute inline-flex size-3 animate-[pulse_0.8s_cubic-bezier(0.4,0,0.6,1)_infinite] rounded-full bg-emerald-400/40" />
@@ -30,7 +25,6 @@ export const Hero = () => {
             </span>
           </div>
 
-          {/* Name Heading */}
           <h1 className="mt-6 leading-[1.05] tracking-tight">
             <span className="block font-serif text-7xl font-bold leading-tight sm:text-8xl">
               {t("hero.firstName")}
@@ -40,30 +34,16 @@ export const Hero = () => {
             </span>
           </h1>
 
-          {/* Description */}
           <p className="mt-6 max-w-lg text-base leading-relaxed opacity-85 md:text-lg font-serif">
             {t("hero.description")}
           </p>
 
-          {/* Action Buttons */}
           <div className="mt-5 flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setFormIsOpen(true)}
-              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)] px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
-            >
-              <span>{t("hero.bookCall")}</span>
-              <Calendar className="size-3.5 sm:size-4 shrink-0 transition-transform group-hover:scale-110" />
-            </button>
-
-            {/* <CallModalForm
-              isOpen={formIsOpen}
-              onClose={() => setFormIsOpen(false)}
-            /> */}
+           
 
             <a
               href="#project"
-              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--card-bg)] px-4 py-3 text-medium font-bold font-serif shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)] px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>{t("hero.projects")}</span>
               <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
@@ -73,7 +53,7 @@ export const Hero = () => {
               href="/PegahAshrafi_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-w-[140px] flex-1 items-center justify-center gap-2 rounded-full border bg-[var(--card-bg)] px-4 py-3 text-medium font-bold font-serif shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sec-text)] hover:text-[var(--sec-bg)] active:translate-y-0.5 active:scale-95 whitespace-nowrap"
+              className="group flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--sec-text)] px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-[var(--sec-bg)] shadow-lg border-b-2 border-[var(--sec-bg)] transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>{t("hero.cv")}</span>
               <Download className="size-3.5 sm:size-4 shrink-0" />
