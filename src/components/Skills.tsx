@@ -9,39 +9,43 @@ const skillFolders: SkillCategory[] = [
     items: [
       {
         name: "React",
-        icon: "/react-original.svg",
+        icon: "/icons/react-original.svg",
       },
       {
         name: "Next.js",
-        icon: "/next.svg",
+        icon: "/icons/next.svg",
       },
       {
         name: "CSS",
-        icon: "/css3-original.svg",
+        icon: "/icons/css3-original.svg",
       },
       {
         name: "Zustand",
-        icon: "/zustand.webp",
+        icon: "/icons/zustand.webp",
       },
       {
         name: "TypeScript",
-        icon: "/typescript-original.svg",
+        icon: "/icons/typescript-original.svg",
       },
       {
         name: "JavaScript",
-        icon: "/javascript-original.svg",
+        icon: "/icons/javascript-original.svg",
       },
       {
         name: "HTML",
-        icon: "/html5-original.svg",
+        icon: "/icons/html5-original.svg",
       },
       {
         name: "React Hook Form",
-        icon: "/reacthookform.svg",
+        icon: "/icons/reacthookform.svg",
       },
       {
         name: "Tailwind CSS",
-        icon: "/tailwind.webp",
+        icon: "/icons/tailwind.webp",
+      },
+      {
+        name: "PWA",
+        icon: "/icons/PWA.jpg",
       },
     ],
   },
@@ -51,27 +55,28 @@ const skillFolders: SkillCategory[] = [
     items: [
       {
         name: "Figma",
-        icon: "/figma-original.svg",
+        icon: "/icons/figma-original.svg",
       },
-      // {
-      //   name: "Responsive Design",
-      //   icon: "/responsive.svg",
-      // },
+      {
+        name: "Material UI",
+        icon: "/icons/mui.png",
+      },
+      {
+        name: "Responsive Design",
+        icon: "/icons/responsive.icon.png",
+      },
       {
         name: "Accessibility",
-        icon: "/accessibility-icon.svg",
+        icon: "/icons/accessibility-icon.svg",
       },
-      // {
-      //   name: "Material UI",
-      //   icon: "/material-ui.svg",
-      // },
       {
         name: "shadcn/ui",
-        icon: "/shadcnui.svg",
+        icon: "/icons/shadcnui.svg",
       },
+
       // {
       //   name: "Framer Motion",
-      //   icon: "/framer-motion.svg",
+      //   icon: "/icons/framer-motion.svg",
       // },
     ],
   },
@@ -81,23 +86,23 @@ const skillFolders: SkillCategory[] = [
     items: [
       {
         name: "Git",
-        icon: "/git-original.svg",
+        icon: "/icons/git-original.svg",
       },
       {
         name: "GitHub",
-        icon: "/github-svgrepo-com.svg",
+        icon: "/icons/github-svgrepo-com.svg",
       },
       {
         name: "Visual Studio Code",
-        icon: "/vscode-original.svg",
+        icon: "/icons/vscode-original.svg",
       },
       {
         name: "Vite",
-        icon: "/vite.svg",
+        icon: "/icons/vite.svg",
       },
       {
         name: "npm",
-        icon: "/npm_icon_130871.svg",
+        icon: "/icons/npm_icon_130871.svg",
       },
     ],
   },

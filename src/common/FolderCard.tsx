@@ -20,32 +20,45 @@ interface FolderCardProps {
 }
 
 
-const iconPositions = [
-  { x: -50, y: -26, rotate: -8 },
-  { x: -8, y: -34, rotate: -2 },
-  { x: 34, y: -30, rotate: 6 },
-  { x: 74, y: -16, rotate: 14 },
-  { x: 110, y: 6, rotate: 22 },
-];
+const getIconPosition = (index: number, total: number) => {
+  // فاصله افقی بین هر آیکون (اگر خواستی کمتر روی هم باشند، این عدد را بزرگتر کن مثلا 45 یا 50)
+  const stepX = 42;
+
+  // پیدا کردن نقطه وسط بر اساس تعداد آیتم‌ها
+  const centerIndex = (total - 1) / 2;
+  const offset = index - centerIndex;
+
+  // محاسبه X متقارن حول محور 0 (مرکز)
+  const x = offset * stepX;
+
+  // زاویه چرخش متقارن (کارت‌های چپ منفی، راست مثبت)
+  const rotate = offset * 2.8;
+
+  // فرمول سهمی برای انحنای نرم قوسی (وسط بالاتر، لبه‌ها کمی پایین‌تر)
+  const y = Math.pow(offset, 2) * 1.5 - 15;
+
+  return { x, y, rotate };
+};
 
 export const FolderCard = ({ category }: FolderCardProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   
-  const visibleItems = category?.items?.slice(0, 5) || [];
+  const visibleItems = category?.items?.slice(0, 10) || [];
 
   return (
     <div
       onClick={() => setIsOpen(!isOpen)}
       className={`group relative  w-full cursor-pointer select-none transition-all duration-300 ${
-        isOpen ? "h-390" : "h-60"
+        isOpen ? "h-100" : "h-60"
       }`}
     >
       <div className="absolute inset-0 z-0 rounded-[28px] border border-[var(--sec-border)] bg-[var(--sec-muted)] shadow-inner transition-colors duration-300" />
 
-      <div className="pointer-events-none absolute inset-x-0 top-10 z-10 h-32 overflow-visible ">
+      <div className="pointer-events-none absolute inset-x-0 top-10 z-10 h-50 overflow-visible">
         {visibleItems.map((item, index) => {
-          const position = iconPositions[index % iconPositions.length];
+          // محاسبه موقعیت متقارن بر اساس تعداد کل آیتم‌های این فولدر
+          const position = getIconPosition(index, visibleItems.length);
 
           return (
             <div
@@ -56,9 +69,9 @@ export const FolderCard = ({ category }: FolderCardProps) => {
                 top: `${position.y}px`,
                 transform: `translateX(-50%) rotate(${position.rotate}deg)`,
               }}
-              className="absolute flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--sec-border)]/50  shadow-md transition-all duration-300 ease-out group-hover:-translate-y-3.5 group-hover:rotate-0"
+              className="absolute flex h-14 w-14 -translate-y-5 items-center justify-center rounded-2xl border border-[var(--sec-border)]/50 shadow-md transition-all duration-300 ease-out group-hover:-translate-y-10 group-hover:rotate-0"
             >
-              <div className="relative h-8 w-8 ">
+              <div className="relative h-8 w-8">
                 <Image
                   src={item.icon}
                   alt={item.name}

@@ -27,7 +27,7 @@
   "about": {
     "heading": "About Me",
     "subtitle": "My journey in tech",
-    "bio": "I am a frontend developer passionate about analytical problem-solving, modular code, and crafting polished user interfaces.",
+    "bio": "I'm a Front-End Developer with a background in Electronics Engineering and a strong passion for technology, problem-solving, and continuous learning.My engineering background has shaped the way I approach challenges. It has strengthened my analytical and critical thinking skills, taught me to pay attention to detail, and helped me develop a structured approach to identifying problems, evaluating different solutions, and making thoughtful decisions.I enjoy turning ideas into functional, responsive, and engaging web applications. Working with technologies like React, Next.js, TypeScript, and Tailwind CSS allows me to combine logical thinking with creativity to build intuitive user interfaces and meaningful digital experiences.I value clean, maintainable code, continuous improvement, and staying curious about emerging technologies. I believe that becoming a great developer is an ongoing journey that requires curiosity, adaptability, critical thinking, and a genuine commitment to learning. ",
     "cards": {
       "problemSolverTitle": "Problem Solver",
       "problemSolverDesc": "I approach complex challenges with analytical thinking and turn requirements into functional solutions.",

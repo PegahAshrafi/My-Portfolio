@@ -19,7 +19,6 @@ const About = () => {
   const [mounted, setMounted] = useState(false);
   const calRef = useRef<HTMLDivElement>(null);
 
-  // مدیریت اتصال و ری‌مانت تمیز تقویم
   const [calendarKey, setCalendarKey] = useState(1);
   const [isOnline, setIsOnline] = useState(true);
 
@@ -36,11 +35,10 @@ const About = () => {
     }
   }, [mounted, isRtl]);
 
-  // مدیریت رویدادهای آنلاین و آفلاین
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true);
-      // ابتدا مقدار صفر می‌شود تا کامپوننت unmount شود، سپس با تاخیر ناچیز mount مجدد
+
       setCalendarKey(0);
       const timer = setTimeout(() => {
         setCalendarKey(Date.now());
@@ -61,14 +59,13 @@ const About = () => {
     };
   }, []);
   useEffect(() => {
-  const handleOnline = () => {
-    console.log(">>> Browser is ONLINE event triggered!");
-    // اینجا ببین استیت مربوط به رفرش تقویم چیست
-  };
+    const handleOnline = () => {
+      console.log(">>> Browser is ONLINE event triggered!");
+    };
 
-  window.addEventListener("online", handleOnline);
-  return () => window.removeEventListener("online", handleOnline);
-}, []);
+    window.addEventListener("online", handleOnline);
+    return () => window.removeEventListener("online", handleOnline);
+  }, []);
 
   return (
     <section
@@ -77,21 +74,20 @@ const About = () => {
       className="section-cream w-full py-16 transition-colors duration-300 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
-        {/* عنوان بخش */}
         <div className="mb-8 flex items-center gap-3">
           <span className="h-px w-8 bg-[var(--sec-highlight)] sm:w-12" />
           <div>
             <h2 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
               {t("about.heading")}
             </h2>
-            <p className="mt-2 text-sm text-[var(--sec-textcard)] sm:text-base">
+            <p className="mt-2 text-sm font-serif sm:text-base">
               {t("about.subtitle")}
             </p>
           </div>
         </div>
 
         <div className="grid gap-6 font-serif lg:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 text-[var(--sec-textcard)] shadow-lg transition-transform duration-300 hover:-translate-y-1">
+          <div className="flex flex-col  justify-between rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-6 text-[var(--sec-textcard)] shadow-lg transition-transform duration-300 hover:-translate-y-1">
             <h3 className="mb-4 text-2xl font-bold tracking-tight">
               {t("about.heading")}
             </h3>
@@ -106,7 +102,7 @@ const About = () => {
               <h3 className="mb-2 text-lg font-bold">
                 {t("about.cards.problemSolverTitle")}
               </h3>
-              <p className="text-xs leading-5 sm:text-sm">
+              <p className="text-sm leading-relaxed  sm:text-base">
                 {t("about.cards.problemSolverDesc")}
               </p>
             </article>
@@ -115,7 +111,7 @@ const About = () => {
               <h3 className="mb-2 text-lg font-bold">
                 {t("about.cards.cleanCodeTitle")}
               </h3>
-              <p className="text-xs leading-5 sm:text-sm">
+              <p className="text-sm leading-relaxed  sm:text-base">
                 {t("about.cards.cleanCodeDesc")}
               </p>
             </article>
@@ -124,7 +120,7 @@ const About = () => {
               <h3 className="mb-2 text-lg font-bold">
                 {t("about.cards.learnerTitle")}
               </h3>
-              <p className="text-xs leading-5 sm:text-sm">
+              <p className="text-sm leading-relaxed sm:text-base">
                 {t("about.cards.learnerDesc")}
               </p>
             </article>
@@ -133,7 +129,7 @@ const About = () => {
               <h3 className="mb-2 text-lg font-bold">
                 {t("about.cards.userFocusedTitle")}
               </h3>
-              <p className="text-xs leading-5 sm:text-sm">
+              <p className="text-sm leading-relaxed  sm:text-base">
                 {t("about.cards.userFocusedDesc")}
               </p>
             </article>
@@ -148,7 +144,7 @@ const About = () => {
           <div
             ref={calRef}
             dir="rtl"
-            className="w-full overflow-x-auto rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-lg backdrop-blur sm:p-6"
+            className="w-full overflow-x-auto [scrollbar-color:#e2c689_#3d0a11] rounded-2xl border border-[var(--sec-border)] bg-[var(--sec-card)] p-5 text-[var(--sec-textcard)] shadow-lg backdrop-blur sm:p-6"
           >
             <div dir="ltr" className="flex w-max min-w-full justify-center">
               {mounted && isOnline && calendarKey > 0 ? (

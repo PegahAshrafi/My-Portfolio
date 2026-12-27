@@ -26,7 +26,7 @@ export const ProjectCard = ({
   const { t, isRtl } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
-  // در حالت بسته، گوشه پوشه در حالت فارسی باید متقارن با جهت راست‌به‌چپ باشد
+  
   const clipPathStyle = isOpen
     ? "none"
     : isRtl
@@ -36,7 +36,7 @@ export const ProjectCard = ({
   return (
     <article className="group relative h-[430px] w-full overflow-hidden rounded-[28px] border bg-[#e7d3a7] p-2 transition-all duration-300">
       <div className="relative h-full overflow-hidden rounded-[20px]">
-        {/* تصویر پروژه */}
+     
         <img
           className="absolute inset-0 h-full w-full translate-y-[30%] object-cover transition-transform duration-700 ease-out group-hover:translate-y-0"
           src={image}

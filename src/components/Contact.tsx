@@ -42,15 +42,15 @@ const Contact = () => {
       href: `https://wa.me/${whatsappNumber}`,
       isExternal: true,
     },
+    // {
+    //   id: "03",
+    //   name: t("contact.channels.bookCall"),
+    //   icon: <Calendar className="h-4 w-4 text-[var(--sec-highlight)]" />,
+    //   href: bookingLink,
+    //   isExternal: true,
+    // },
     {
       id: "03",
-      name: t("contact.channels.bookCall"),
-      icon: <Calendar className="h-4 w-4 text-[var(--sec-highlight)]" />,
-      href: bookingLink,
-      isExternal: true,
-    },
-    {
-      id: "04",
       name: t("contact.channels.linkedin"),
       icon: (
         <svg
@@ -131,7 +131,7 @@ const Contact = () => {
         <div>
           <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--sec-muted)]">
             <span className="font-semibold text-[var(--sec-highlight)]">
-              04
+              03
             </span>
             <span>·</span>
             <span>{t("contact.directChannelsTitle")}</span>

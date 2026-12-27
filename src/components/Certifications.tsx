@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 interface Certificate {
   id: number;
@@ -11,37 +10,36 @@ interface Certificate {
 const CertificateItem: Certificate[] = [
   {
     id: 1,
-    Image: "/certificate1.jpg",
+    Image: "/certificate&prjct/certificate1.jpg",
     title: "Bamdad Academy",
     year: "2026",
     academy: "LINKEDIN LEARNING",
     credentialUrl: "https://www.linkedin.com/learning/...",
   },
-  {
-    id: 2,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 3,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
-  {
-    id: 4,
-    Image: "/certificate.png",
-    title: "Docker Compose: Simplified Multi-Container Application Management",
-    year: "2026",
-    academy: "LINKEDIN LEARNING",
-    credentialUrl: "https://www.linkedin.com/learning/...",
-  },
- 
+  // {
+  //   id: 2,
+  //   Image: "/certificate.png",
+  //   title: "Docker Compose: Simplified Multi-Container Application Management",
+  //   year: "2026",
+  //   academy: "LINKEDIN LEARNING",
+  //   credentialUrl: "https://www.linkedin.com/learning/...",
+  // },
+  // {
+  //   id: 3,
+  //   Image: "/certificate.png",
+  //   title: "Docker Compose: Simplified Multi-Container Application Management",
+  //   year: "2026",
+  //   academy: "LINKEDIN LEARNING",
+  //   credentialUrl: "https://www.linkedin.com/learning/...",
+  // },
+  // {
+  //   id: 4,
+  //   Image: "/certificate.png",
+  //   title: "Docker Compose: Simplified Multi-Container Application Management",
+  //   year: "2026",
+  //   academy: "LINKEDIN LEARNING",
+  //   credentialUrl: "https://www.linkedin.com/learning/...",
+  // },
 ];
 
 
@@ -52,8 +50,8 @@ const Certifications = () => {
       className="w-full bg-burgundy-base py-12 transition-colors duration-300 lg:py-20 dark:bg-burgundy-deep"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
-        {/* هدر بخش و دکمه مشاهده همه */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      
+    <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-rose-accent sm:w-12 dark:bg-rose-accent" />
             <span className="font-serif text-sm uppercase tracking-wider text-cream-light sm:text-base dark:text-rose-accent">
@@ -61,8 +59,8 @@ const Certifications = () => {
             </span>
           </div>
 
-          <a
-            href="#"
+          {/* <a
+            
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-cream-soft/30 px-4 py-2 text-sm font-medium text-cream-light transition-all duration-200 hover:border-cream-soft hover:bg-cream-soft/10 dark:border-sage-base dark:hover:bg-dark-card"
           >
             View All Certificates
@@ -82,7 +80,7 @@ const Certifications = () => {
               <path d="M7 7h10v10"></path>
               <path d="M7 17 17 7"></path>
             </svg>
-          </a>
+          </a> */}
         </div>
 
         {/* کارت‌های مدارک */}
@@ -92,7 +90,7 @@ const Certifications = () => {
               key={value.id}
               className="flex flex-col justify-between rounded-3xl border border-cream-soft/40 bg-cream-soft p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-sage-base dark:bg-dark-card"
             >
-              {/* کادر تصویر مدرک */}
+            
               <div className="mb-4 flex h-48 w-full items-center justify-center overflow-hidden rounded-2xl border border-cream-base/50 bg-cream-base/30 dark:border-sage-base/40 dark:bg-dark-bg/60">
                 <Image
                   src={value.Image}

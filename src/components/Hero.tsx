@@ -65,22 +65,22 @@ export const Hero = () => {
 
             <div className="flex items-center gap-4 animate-bounce">
               <img
-                src="/react-original.svg"
+                src="/icons/react-original.svg"
                 alt="React Icon"
                 className="h-[26px] w-[26px] transition-transform duration-200 hover:scale-125"
               />
               <img
-                src="/javascript-original.svg"
+                src="/icons/javascript-original.svg"
                 alt="JS Icon"
                 className="h-[26px] w-[26px] hover:scale-125 hover:grayscale-0"
               />
               <img
-                src="/typescript-original.svg"
+                src="/icons/typescript-original.svg"
                 alt="TS Icon"
                 className="h-[26px] w-[26px] hover:scale-125"
               />
               <img
-                src="/nodejs-original.svg"
+                src="/icons/nodejs-original.svg"
                 alt="NodeJS Icon"
                 className="h-[26px] w-[26px] hover:scale-125"
               />

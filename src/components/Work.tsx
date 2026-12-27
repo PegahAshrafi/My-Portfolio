@@ -16,7 +16,7 @@ interface ProjectItem {
 const projectsData: ProjectItem[] = [
   {
     id: "project-1",
-    image: "/INSTANTMARTPrjctCard.PNG",
+    image: "/certificate&prjct/INSTANTMARTPrjctCard.PNG",
     year: "2026",
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
     liveUrl: "https://example.com",
@@ -24,7 +24,7 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: "project-2",
-    image: "/emsprjctcard.PNG",
+    image: "/certificate&prjct/emsprjctcard.PNG",
     year: "2026",
     tags: [
       "Next.js",
@@ -39,7 +39,7 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: "project-3",
-    image: "/projectcard.webp",
+    image: "/certificate&prjct/projectcard.webp",
     year: "2025",
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     liveUrl: "https://example.com",
@@ -47,7 +47,7 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: "project-4",
-    image: "/projectcard.webp",
+    image: "/certificate&prjct/projectcard.webp",
     year: "2025",
     tags: ["Figma", "Design", "Prototype"],
     liveUrl: "https://example.com",
@@ -55,7 +55,7 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: "project-5",
-    image: "/projectcard.webp",
+    image: "/certificate&prjct/projectcard.webp",
     year: "2025",
     tags: ["Node.js", "API", "Automation"],
     liveUrl: "https://example.com",

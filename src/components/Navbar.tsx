@@ -1,6 +1,7 @@
 "use client";
+
 import React, { useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/provider/LanguageProvider";
 import ThemeToggle from "@/common/ThemeToggle";
 
@@ -30,47 +31,58 @@ const navItems: Nav[] = [
 
 const Navbar = () => {
   const { t, setLanguage, language } = useLanguage();
+
   const [activeItem, setActiveItem] = useState("Home");
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 z-50 flex w-full flex-col items-center px-4 pt-6">
-      <nav className=" Navbar flex items-center justify-between gap-6 rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/85 px-4 py-2.5 shadow-md backdrop-blur-md transition-colors duration-300 md:gap-10">
-        {/* Profile / Brand Info */}
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] text-xl font-serif font-bold  shadow-inner">
+    <header className="fixed inset-x-0 top-0 z-50 flex w-full flex-col items-center px-3 pt-4 sm:px-4 sm:pt-6">
+      <nav
+        aria-label="Main navigation"
+        className="Navbar flex w-full max-w-7xl items-center justify-between gap-2 rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/85 px-3 py-2.5 shadow-md backdrop-blur-md transition-colors duration-300 sm:gap-4 sm:px-4 xl:gap-3 2xl:gap-6"
+      >
+        {/* Logo and name */}
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-active-bg)] font-serif text-xl font-bold text-[var(--nav-active-text)] shadow-inner">
             P
           </span>
 
-          <div className="hidden flex-col sm:flex">
-            <span className="text-xs font-bold tracking-tight text-[var(--nav-text)]">
+          <div className="hidden min-w-0 flex-col sm:flex">
+            <span className="truncate text-xs font-bold tracking-tight text-[var(--nav-text)]">
               {t("nav.name")}
             </span>
-            <span className="text-[10px] font-medium tracking-wider opacity-75 text-[var(--nav-text)] uppercase">
+
+            <span className="truncate text-[10px] font-medium uppercase tracking-wider text-[var(--nav-text)] opacity-75">
               {t("nav.role")}
             </span>
           </div>
         </div>
 
-        {/* NavItems */}
-        <div className="hidden items-center gap-2 md:flex lg:gap-3">
+        {/* Desktop navigation */}
+        <div className="hidden shrink-0 items-center gap-1 xl:flex 2xl:gap-2">
           {navItems.map((item) => {
             const isActive = activeItem === item.name;
+
             return (
               <a
+                key={item.key}
                 href={item.href}
-                key={item.name}
-                onClick={() => setActiveItem(item.name)}
-                className={`relative group inline-flex items-center font-bold transition-all duration-300 py-2 px-3 rounded-full border shadow-inner sm:text-sm whitespace-nowrap ${
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => {
+                  setActiveItem(item.name);
+                  setIsOpen(false);
+                }}
+                className={`group relative inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-2 text-sm font-bold transition-all duration-300 2xl:px-3 ${
                   isActive
-                    ? "bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] border-transparent font-semibold shadow-md"
-                    : "bg-[var(--nav-card)] text-[var(--nav-text)] border-[var(--nav-border-card)]  hover:opacity-90"
+                    ? "border-transparent bg-[var(--nav-active-bg)] font-semibold text-[var(--nav-active-text)] shadow-md"
+                    : "border-[var(--nav-border-card)] bg-[var(--nav-card)] text-[var(--nav-text)] shadow-inner hover:opacity-90"
                 }`}
               >
                 {t(item.key)}
 
                 <span
-                  className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[var(--nav-hover-line)] origin-center transition-transform duration-300 ease-out ${
+                  aria-hidden="true"
+                  className={`absolute inset-x-3 bottom-0 h-0.5 origin-center rounded-full bg-[var(--nav-hover-line)] transition-all duration-300 ease-out ${
                     isActive
                       ? "scale-x-100 opacity-100"
                       : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
@@ -80,24 +92,30 @@ const Navbar = () => {
             );
           })}
         </div>
-        <div className="flex items-center gap-2 ">
-          <ThemeToggle />
+
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center justify-center">
+            <ThemeToggle />
+          </div>
+
           <select
-            className="flex h-9 items-center rounded-full border border-[var(--nav-border-card)] font-bold  px-2.5 py-1 text-xs sm:text-sm bg-[var(--nav-active-bg)] text-[var(--nav-active-text)]  transition-colors cursor-pointer focus:outline-none"
             name="language"
             id="language"
+            aria-label="Language"
             value={language}
             onChange={(event) => setLanguage(event.target.value as "fa" | "en")}
+            className="h-9 w-20 cursor-pointer rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-active-bg)] px-1.5 py-1 text-xs font-bold text-[var(--nav-active-text)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nav-active-text)] sm:w-auto sm:px-2.5 sm:text-sm"
           >
             <option value="en">English</option>
             <option value="fa">فارسی</option>
           </select>
+
           <a
-            href="https://github.com/pegahashrafi081-cyber"
+            href="https://github.com/PegahAshrafi"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
-            className="rounded-full p-2 bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] transition-colors duration-200 hover:opacity-75"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] transition-colors duration-200 hover:opacity-75"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -116,31 +134,46 @@ const Navbar = () => {
               <path d="M9 18c-4.51 2-5-2-7-2"></path>
             </svg>
           </a>
+
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            aria-label="Toggle Menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-card)] text-[var(--nav-text)] transition-colors md:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--nav-border-card)] bg-[var(--nav-card)] text-[var(--nav-text)] transition-colors xl:hidden"
           >
-            <Menu size={20} />
+            {isOpen ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Menu size={20} aria-hidden="true" />
+            )}
           </button>
         </div>
       </nav>
+
+      {/* Mobile navigation */}
       {isOpen && (
-        <div className="Navbar mt-2 flex w-full max-w-sm flex-col gap-1 rounded-2xl border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/95 p-3 shadow-xl backdrop-blur-md md:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="Navbar mt-2 flex max-h-[calc(100dvh-110px)] w-full max-w-sm flex-col gap-1 overflow-y-auto rounded-2xl border border-[var(--nav-border-card)] bg-[var(--nav-bg)]/95 p-3 shadow-xl backdrop-blur-md xl:hidden"
+        >
           {navItems.map((item) => {
             const isActive = activeItem === item.name;
+
             return (
               <a
                 key={item.key}
                 href={item.href}
+                aria-current={isActive ? "location" : undefined}
                 onClick={() => {
                   setActiveItem(item.name);
                   setIsOpen(false);
                 }}
                 className={`rounded-lg px-4 py-2.5 text-sm transition-all duration-200 ${
                   isActive
-                    ? "bg-[var(--nav-active-bg)] text-[var(--nav-active-text)] font-semibold"
+                    ? "bg-[var(--nav-active-bg)] font-semibold text-[var(--nav-active-text)]"
                     : "text-[var(--nav-text)] hover:bg-[var(--nav-card)]"
                 }`}
               >
@@ -148,7 +181,7 @@ const Navbar = () => {
               </a>
             );
           })}
-        </div>
+        </nav>
       )}
     </header>
   );
