@@ -92,10 +92,10 @@ export const Hero = () => {
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-max -translate-x-[45%] -translate-y-1/2 whitespace-nowrap font-serif font-bold leading-[0.82] tracking-tight text-[var(--sec-highlight)]"
           >
-            <span className="block   font-serif text-6xl font-bold leading-1 sm:text-7xl lg:text-8xl">
+            <span className="block font-serif text-6xl font-bold leading-1 sm:text-7xl lg:text-8xl">
               {t("hero.rolePart1")}
             </span>
-            <span className="block font-serif text-6xl font-bold leading-tight ps-28  ">
+            <span className="block font-serif text-6xl font-bold leading-1 sm:text-7xl lg:text-8xl leading-tight ps-28  ">
               {t("hero.rolePart2")}
             </span>
           </div>

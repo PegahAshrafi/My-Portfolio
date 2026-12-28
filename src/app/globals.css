@@ -75,10 +75,21 @@ html {
   }
 
   50% {
-    transform: translateY(-15px);
+    transform: translateY(-5px);
   }
 }
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
+@keyframes drawer {
+  
+    0%, 100% { transform: translateY(25%);
+    }
+    50% { transform: translateY(0%) };
+  
+}
+.animation-drawer {
+ animation: slide-up-down 4s ease-in-out infinite;
+}
+
