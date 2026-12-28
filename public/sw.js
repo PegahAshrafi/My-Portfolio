@@ -1,4 +1,4 @@
-const CACHE_NAME = "pegah-portfolio-v1";
+const CACHE_NAME = "pegah-portfolio-v2";
 
 // فقط فایل‌هایی که مطمئنیم در پوشه public یا روت وجود دارند
 const PRECACHE_ASSETS = [
