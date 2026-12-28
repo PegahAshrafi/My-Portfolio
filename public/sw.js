@@ -4,8 +4,8 @@ const CACHE_NAME = "pegah-portfolio-v3";
 const PRECACHE_ASSETS = [
   "/",
   "/manifest.json",
-  "/icon-192x192.png",
-  "/icon-512x512.png",
+  "/icon-192.png",
+  "/icon-512.png",
 ];
 
 // ۱. مرحله نصب: کش کردن فایل‌های ضروری
