@@ -6,7 +6,7 @@ import { LanguageProvider } from "@/provider/LanguageProvider";
 import SWRegister from "@/components/SWRegister";
 import InstallPwa from "@/common/installPwa";
 
-// (body / sans)
+
 const tajawal = Tajawal({
   subsets: ["arabic", "latin"], 
   weight: ["300", "400", "500", "700"], 
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Pegah",
   },
-  // icons: {
-  //   apple: "/icon.png",
-  // },
+  verification: {
+    google: "Xge1ipH37LmjwMA_DYDEuMyIiP7cdQk3JoBP3z25hi0",
+  },
 };
 
 export default function RootLayout({
@@ -46,6 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
+      
       <body
         className={`${tajawal.variable} ${space_Grote.variable} font-sans antialiased`}
       >
@@ -58,7 +59,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             {children}
-            <InstallPwa/>
+            <InstallPwa />
           </ThemeProvider>
         </LanguageProvider>
       </body>
